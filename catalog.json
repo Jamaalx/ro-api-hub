@@ -5,7 +5,7 @@
   "license": "CC-BY-4.0",
   "source": "https://github.com/Jamaalx/ro-api-hub",
   "site_url": null,
-  "count": 128,
+  "count": 129,
   "services": [
     {
       "slug": "aep-prezenta",
@@ -1811,6 +1811,27 @@
       "verified_at": "2026-05-27",
       "links_checked_at": "2026-09-24",
       "source_url": "https://github.com/Jamaalx/ro-api-hub/blob/main/src/content/docs/apis/community/itrack-anaf-packagist.md",
+      "page_url": null
+    },
+    {
+      "slug": "leadgen",
+      "name": "Leadgen — Romanian Company Registry API (ONRC open data)",
+      "category": "aggregator",
+      "sector": "aggregators",
+      "institution": "Leadgen (commercial)",
+      "status": "active",
+      "auth": "api_key",
+      "protocol": "REST/JSON",
+      "sandbox_available": false,
+      "contract_required": false,
+      "openapi_spec": true,
+      "pricing": "freemium",
+      "official_docs": "https://leadgen-api.adrianhomelab.com/en/docs",
+      "api_base_url": "https://leadgen-api.adrianhomelab.com/",
+      "api_base_url_note": null,
+      "verified_at": "2026-12-01",
+      "links_checked_at": null,
+      "source_url": "https://github.com/Jamaalx/ro-api-hub/blob/main/src/content/docs/apis/aggregators/leadgen.md",
       "page_url": null
     },
     {
