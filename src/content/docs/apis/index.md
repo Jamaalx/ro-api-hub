@@ -1,11 +1,11 @@
 ---
 title: Catalog complet (master index)
-description: 128 servicii API românești în 27 de categorii — status, autentificare, endpoint-uri și linkuri către fișa fiecăruia.
+description: 129 servicii API românești în 27 de categorii — status, autentificare, endpoint-uri și linkuri către fișa fiecăruia.
 sidebar:
   order: 0
 ---
 
-> 128 per-service MDs across 27 categories. One file per API/service. All use the YAML frontmatter schema in `../templates/api-service.md` — parsable by downstream agents (Playwright probes, OpenAPI generators, MCP wrappers, tutorial pipelines).
+> 129 per-service MDs across 27 categories. One file per API/service. All use the YAML frontmatter schema in `../templates/api-service.md` — parsable by downstream agents (Playwright probes, OpenAPI generators, MCP wrappers, tutorial pipelines).
 
 **Verified at:** 2026-05-27
 
@@ -241,7 +241,7 @@ All ❌ broken (no public API). Tutorials → Playwright/Camoufox scraping.
 
 ---
 
-## AGGREGATORS (9) — `apis/aggregators/`
+## AGGREGATORS (10) — `apis/aggregators/`
 | Status | File | Notes |
 |--------|------|-------|
 | ✅ | [openapi-ro](/openapi-ro/) | Free 100 req/mo; CIF/CNP/IBAN |
@@ -253,6 +253,7 @@ All ❌ broken (no public API). Tutorials → Playwright/Camoufox scraping.
 | ⭐ | [demoanaf-ro](/demoanaf-ro/) | Modern REST/JSON, Redis-cached — direct competitor |
 | ✅ | [aperta-sync-anaf-simulator](/aperta-sync-anaf-simulator/) | Local dev simulator |
 | ✅ | [eranova-datacore](/eranova-datacore/) | REST cache proxy |
+| ✅ | [nocturntools-apify-ro-supplier-checks](/nocturntools-apify-ro-supplier-checks/) | Pay per event; ANAF v9 + bilant + portal.just.ro, monitor mode |
 
 ## COMMUNITY (10) — `apis/community/`
 | Status | File | Notes |
@@ -270,13 +271,13 @@ All ❌ broken (no public API). Tutorials → Playwright/Camoufox scraping.
 
 ---
 
-## Status totals (128)
+## Status totals (129)
 
 From the `status:` frontmatter of the service files (after the 2026-09-24 link check):
 
 | Status | Count |
 |--------|-------|
-| ✅ active | 89 |
+| ✅ active | 90 |
 | ⚠️ stale | 11 |
 | 🔒 gated | 8 |
 | ❌ broken / no public API | 13 |

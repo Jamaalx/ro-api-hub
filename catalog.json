@@ -5,7 +5,7 @@
   "license": "CC-BY-4.0",
   "source": "https://github.com/Jamaalx/ro-api-hub",
   "site_url": null,
-  "count": 128,
+  "count": 129,
   "services": [
     {
       "slug": "aep-prezenta",
@@ -1958,6 +1958,27 @@
       "verified_at": "2026-05-27",
       "links_checked_at": "2026-09-24",
       "source_url": "https://github.com/Jamaalx/ro-api-hub/blob/main/src/content/docs/apis/private/invoicing/nexus-erp.md",
+      "page_url": null
+    },
+    {
+      "slug": "nocturntools-apify-ro-supplier-checks",
+      "name": "Nocturn Tools (Apify) — Romanian Supplier Checks by CUI (ANAF, Balance Sheets, portal.just.ro)",
+      "category": "aggregator",
+      "sector": "aggregators",
+      "institution": "Nocturn Tools (commercial, Apify Store actors)",
+      "status": "active",
+      "auth": "api_key",
+      "protocol": "REST/JSON",
+      "sandbox_available": false,
+      "contract_required": false,
+      "openapi_spec": true,
+      "pricing": "pay_as_you_go",
+      "official_docs": "https://apify.com/nocturntools",
+      "api_base_url": "https://api.apify.com/v2/acts/",
+      "api_base_url_note": null,
+      "verified_at": "2026-12-04",
+      "links_checked_at": null,
+      "source_url": "https://github.com/Jamaalx/ro-api-hub/blob/main/src/content/docs/apis/aggregators/nocturntools-apify-ro-supplier-checks.md",
       "page_url": null
     },
     {
