@@ -254,6 +254,7 @@ All ❌ broken (no public API). Tutorials → Playwright/Camoufox scraping.
 | ⭐ | [demoanaf-ro](/demoanaf-ro/) | Modern REST/JSON, Redis-cached — direct competitor |
 | ✅ | [aperta-sync-anaf-simulator](/aperta-sync-anaf-simulator/) | Local dev simulator |
 | ✅ | [eranova-datacore](/eranova-datacore/) | REST cache proxy |
+| ✅ | [nocturntools-apify-ro-supplier-checks](/nocturntools-apify-ro-supplier-checks/) | Pay per event; ANAF v9 + bilant + portal.just.ro, monitor mode |
 
 ## COMMUNITY (10) — `apis/community/`
 | Status | File | Notes |
