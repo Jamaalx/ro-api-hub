@@ -1,0 +1,57 @@
+name: Check APIs
+
+on:
+  schedule:
+    # Weekly, Tuesday 07:20 UTC.
+    - cron: '20 7 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: check-apis
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      # Exit code 1 means "problems found": the report goes to the issue, the run stays green.
+      - name: Probes
+        id: probes
+        run: |
+          code=0; node scripts/probe-apis.mjs --report reports/probes-latest.md || code=$?
+          [ "$code" -le 1 ] || exit "$code"
+          echo "failed=$code" >> "$GITHUB_OUTPUT"
+      - name: Links
+        id: links
+        run: |
+          code=0; node scripts/check-apis.mjs --report reports/links-latest.md > links.txt || code=$?
+          cat links.txt
+          [ "$code" -le 1 ] || exit "$code"
+          echo "failed=$code" >> "$GITHUB_OUTPUT"
+      - name: Keep one issue up to date
+        if: steps.probes.outputs.failed == '1' || steps.links.outputs.failed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title='Weekly check: APIs that changed or stopped answering'
+          { cat reports/probes-latest.md; echo; echo '## Links'; echo; echo '```'; cat links.txt; echo '```'; echo; echo "Some Romanian public sites block cloud addresses, so confirm from a normal connection before changing a status. Full reports: $RUN_URL"; } > body.md
+          number=$(gh issue list --state open --search "in:title \"$title\"" --json number,title --jq "map(select(.title == \"$title\"))[0].number // empty")
+          if [ -n "$number" ]; then gh issue edit "$number" --body-file body.md; else gh issue create --title "$title" --body-file body.md; fi
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: reports
+          path: reports/*-latest.md
+          retention-days: 30

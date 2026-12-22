@@ -54,3 +54,17 @@ export function listServices() {
   }
   return out.sort((a, b) => a.relFile.localeCompare(b.relFile));
 }
+
+/** Sets a frontmatter field, inserting it after `afterKey` when it is missing. */
+export function setField(text, key, value, afterKey) {
+  const end = text.indexOf('\n---', 4);
+  let fm = text.slice(0, end);
+  const rest = text.slice(end);
+  const re = new RegExp(`^${key}:.*$`, 'm');
+  if (re.test(fm)) fm = fm.replace(re, `${key}: ${value}`);
+  else {
+    const after = new RegExp(`^${afterKey}:.*$`, 'm');
+    fm = after.test(fm) ? fm.replace(after, (m) => `${m}\n${key}: ${value}`) : `${fm}\n${key}: ${value}`;
+  }
+  return fm + rest;
+}

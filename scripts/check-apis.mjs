@@ -5,8 +5,10 @@
 //   - `official_docs`  -> HEAD (falls back to GET) with a 10 s timeout.
 //                        2xx/3xx = ok, 401/403/418/429 = blocked (bot wall / login, needs a human),
 //                        404/410 = dead, other 4xx/5xx = error, DNS/connection failure = dead.
+//                        A deep link that ends on the site's home page = moved (a "soft 404": HTTP 200, wrong page).
 //   - `api_base_url`   -> only when `auth: none`: any HTTP answer counts as "reachable"
 //                        (API roots often answer 404/405 — that still proves the host is alive).
+//                        A redirect to the home page counts as moved here too.
 //                        For keyed APIs the base URL is NOT requested; only its hostname is
 //                        resolved via DNS, so we never probe endpoints that need credentials.
 // Network failures and timeouts are retried once, at the end of the run (>= 30 s later);
@@ -20,13 +22,14 @@
 //   --write   update frontmatter: `links_checked_at` for fully-ok services; dead links get a
 //             "Known issues" note; if a host is gone (DNS/connection/timeout twice) an
 //             `active` service becomes `stale`. A 404 on one page only adds the note.
-// Exit code: 0 = no dead links, 1 = at least one dead link, 2 = script error.
+// Exit code: 1 = a dead or moved link in a service not already marked suspended or broken, 2 = script error, 0 = otherwise.
 import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { lookup } from 'node:dns/promises';
 import https from 'node:https';
 import http from 'node:http';
-import { listServices, firstUrl } from './lib/services.mjs';
+import { listServices, firstUrl, setField } from './lib/services.mjs';
+import { redirectedHome } from './lib/redirects.mjs';
 
 const UA = 'ro-api-hub-checker (+https://github.com/Jamaalx/ro-api-hub)';
 const TIMEOUT_MS = 10_000;
@@ -106,13 +109,13 @@ async function probe(url) {
     try { r = await politely(host, () => fetchOnce(url, 'HEAD')); }
     catch (e) { if (['ENOTFOUND', 'TIMEOUT'].includes(errCode(e))) throw e; }
     if (!r || r.status >= 400) r = await politely(host, () => fetchOnce(url, 'GET'));
-    return { ...r, redirected: Boolean(r.finalUrl && r.finalUrl !== url) };
+    return { ...r, redirected: Boolean(r.finalUrl && r.finalUrl !== url), home: redirectedHome(url, r.finalUrl) };
   } catch (e) {
     const code = errCode(e);
     if (CERT_CODES.has(code)) {
       try {
         const r = await politely(host, () => insecureStatus(url));
-        return { ...r, tls: code };
+        return { ...r, tls: code, home: redirectedHome(url, r.finalUrl) };
       } catch (e2) { return { error: errCode(e2), tls: code }; }
     }
     return { error: code };
@@ -121,15 +124,16 @@ async function probe(url) {
 
 function classifyDocs(r) {
   if (r.error) return r.error === 'TIMEOUT' ? 'timeout' : 'dead';
+  if (r.status < 400 && r.home) return 'moved';
   if (r.status < 400) return 'ok';
   if ([401, 403, 418, 429].includes(r.status)) return 'blocked';
   if ([404, 410].includes(r.status)) return 'dead';
   return 'error';
 }
-const classifyBase = (r) => (r.error ? (r.error === 'TIMEOUT' ? 'timeout' : 'dead') : 'ok');
+const classifyBase = (r) => (r.error ? (r.error === 'TIMEOUT' ? 'timeout' : 'dead') : r.status < 400 && r.home ? 'moved' : 'ok');
 const describe = (r) => r.error
   ? `${r.error}${r.tls ? ` (after ${r.tls})` : ''}`
-  : r.dns ? 'DNS resolves' : `HTTP ${r.status}${r.tls ? ` (cert: ${r.tls})` : ''}${r.finalUrl && r.redirected ? ` -> ${r.finalUrl}` : ''}`;
+  : r.dns ? 'DNS resolves' : `HTTP ${r.status}${r.tls ? ` (cert: ${r.tls})` : ''}${r.finalUrl && r.redirected ? ` -> ${r.finalUrl}${r.home ? ' (home page)' : ''}` : ''}`;
 
 async function dnsCheck(url) {
   try { await lookup(new URL(url).hostname); return { dns: true }; }
@@ -181,18 +185,6 @@ const rows = [...bySlug.values()].map(({ s, checks }) => {
 });
 
 // ---------- write frontmatter ----------
-function setField(text, key, value, afterKey) {
-  const end = text.indexOf('\n---', 4);
-  let fm = text.slice(0, end);
-  const rest = text.slice(end);
-  const re = new RegExp(`^${key}:.*$`, 'm');
-  if (re.test(fm)) fm = fm.replace(re, `${key}: ${value}`);
-  else {
-    const after = new RegExp(`^${afterKey}:.*$`, 'm');
-    fm = after.test(fm) ? fm.replace(after, (m) => `${m}\n${key}: ${value}`) : `${fm}\n${key}: ${value}`;
-  }
-  return fm + rest;
-}
 function addKnownIssue(text, note) {
   if (text.includes(note)) return text;
   const h = text.match(/^## Known issues[^\n]*\n\n?/m);
@@ -229,12 +221,12 @@ const lines = [
   '',
   'Rules: `official_docs` gets HEAD→GET (10 s timeout); `api_base_url` is requested only for `auth: none` services',
   '(any HTTP status = reachable), otherwise only its hostname is resolved. Network failures are retried once ≥30 s later.',
-  'This checks that links resolve — it does **not** test the APIs themselves (that is what `verified_at` records).',
+  'This checks that links resolve — it does **not** test the APIs themselves (`scripts/probe-apis.mjs` does, for some keyless ones).',
   '',
   '| Verdict | Services |',
   '|---|---|',
   `| ok — all URLs answer | ${count('ok')} |`,
-  `| warn — blocked (401/403/418/429) or 5xx/other 4xx, needs a manual look | ${count('warn')} |`,
+  `| warn — blocked (401/403/418/429), 5xx/other 4xx, or redirected to the home page; needs a manual look | ${count('warn')} |`,
   `| timeout — no answer twice | ${count('timeout')} |`,
   `| dead — 404/410, DNS or connection failure | ${count('dead')} |`,
   `| no URL declared | ${count('no-url')} |`,
@@ -265,4 +257,7 @@ console.log(`ok ${count('ok')} · warn ${count('warn')} · timeout ${count('time
 for (const r of rows.filter((r) => r.verdict === 'dead' || r.verdict === 'timeout')) {
   console.log(`${r.verdict.toUpperCase()} ${r.s.slug}: ${r.checks.filter((c) => c.result !== 'ok').map((c) => `${c.url} (${describe(c.r)})`).join('; ')}`);
 }
-process.exitCode = rows.some((r) => r.verdict === 'dead' || r.verdict === 'timeout') ? 1 : 0;
+// A dead host is expected for services already marked suspended or broken: it is not news.
+const isNews = (r) => !['suspended', 'broken'].includes(r.s.data.status)
+  && r.checks.some((c) => c.result === 'dead' || c.result === 'moved');
+process.exitCode = rows.some(isNews) ? 1 : 0;

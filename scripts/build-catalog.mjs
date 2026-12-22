@@ -5,6 +5,7 @@
 //                           `page_url` is null there (the static site is not published yet).
 //   - public/catalog.json   served by the static site at /catalog.json, with `page_url` built from
 //                           SITE_URL (site.config.mjs). Git-ignored, regenerated before every build/dev.
+// It also refreshes the generated counters in the documentation (see lib/counts.mjs).
 // Usage:
 //   node scripts/build-catalog.mjs                both copies (`npm run catalog`, then commit catalog.json)
 //   node scripts/build-catalog.mjs --public-only  only public/catalog.json (prebuild / predev)
@@ -12,6 +13,7 @@
 import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { listServices, firstUrl, ROOT } from './lib/services.mjs';
+import { syncDocs } from './lib/counts.mjs';
 import { SITE_URL, REPO_BLOB } from '../site.config.mjs';
 
 const SCHEMA_URL = 'https://raw.githubusercontent.com/Jamaalx/ro-api-hub/main/public/catalog.schema.json';
@@ -64,9 +66,17 @@ if (args.includes('--check')) {
     console.error('catalog.json is out of date — run `npm run catalog` and commit it.');
     process.exit(1);
   }
-  console.log('catalog.json is up to date.');
+  const stale = syncDocs(listServices(), { check: true });
+  if (stale.length) {
+    console.error(`Generated counters are out of date in ${stale.join(', ')} — run \`npm run catalog\` and commit.`);
+    process.exit(1);
+  }
+  console.log('catalog.json and the generated counters are up to date.');
 } else {
-  if (!args.includes('--public-only')) writeFileSync(rootFile, render(false));
+  if (!args.includes('--public-only')) {
+    writeFileSync(rootFile, render(false));
+    syncDocs(listServices());
+  }
   const pub = render(true);
   writeFileSync(join(ROOT, 'public/catalog.json'), pub);
   console.log(`catalog.json: ${JSON.parse(pub).count} services${args.includes('--public-only') ? ' (public/ only)' : ''}; site ${SITE_URL}`);
