@@ -5,8 +5,8 @@ category: geo
 institution: Administrația Națională de Meteorologie (ANM)
 country: RO
 status: active
-verified_at: 2026-05-27
-links_checked_at: 2026-09-24
+verified_at: 2026-12-22
+links_checked_at: 2026-12-22
 auth: none
 protocol: OGC_WMS
 openapi_spec: false
@@ -89,4 +89,4 @@ Standard OGC CSW / WMS / WFS XML.
 
 - Catalogue: https://inspire.meteoromania.ro/geonetwork/srv/search
 - INSPIRE Directive 2007/2/EC: https://inspire.ec.europa.eu/
-- Last manual verification: 2026-05-27
+- Last manual verification: 2026-12-22 (CSW GetCapabilities)

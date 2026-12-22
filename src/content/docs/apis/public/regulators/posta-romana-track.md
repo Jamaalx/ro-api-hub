@@ -6,7 +6,7 @@ institution: Compania Națională Poșta Română (CNPR)
 country: RO
 status: active
 verified_at: 2026-05-27
-links_checked_at: 2026-09-24
+links_checked_at: 2026-12-22
 auth: contract
 protocol: REST/JSON
 openapi_spec: false

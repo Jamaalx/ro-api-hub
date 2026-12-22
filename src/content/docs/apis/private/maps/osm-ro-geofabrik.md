@@ -5,8 +5,8 @@ category: maps
 institution: Geofabrik GmbH + MapTiler AG (mirrors of OSM contributors)
 country: RO
 status: active
-verified_at: 2026-05-27
-links_checked_at: 2026-09-24
+verified_at: 2026-12-22
+links_checked_at: 2026-12-22
 auth: none
 protocol: static_files
 openapi_spec: false
@@ -14,8 +14,8 @@ sandbox_available: false
 contract_required: false
 pricing: free
 rate_limit: none_documented
-official_docs: https://download.geofabrik.de/europe/romania.html
-api_base_url: https://download.geofabrik.de/
+official_docs: https://download.geofabrik.de/europe/romania/index.html
+api_base_url: https://download.geofabrik.de/europe/romania/
 last_known_version: daily
 mandatory_for_business: false
 ---
@@ -30,11 +30,14 @@ OpenStreetMap data for Romania is distributed by Geofabrik (daily updated `.osm.
 
 | Method | URL | Purpose |
 |--------|-----|---------|
-| GET | `https://download.geofabrik.de/europe/romania-latest.osm.pbf` | Full RO extract |
-| GET | `https://download.geofabrik.de/europe/romania.poly` | Boundary polygon |
-| GET | `https://download.geofabrik.de/europe/romania-latest-free.shp.zip` | Shapefile bundle |
-| GET | `https://data.maptiler.com/downloads/europe/romania/` | MapTiler downloads |
+| GET | `https://download.geofabrik.de/europe/romania/romania-latest.osm.pbf` | Full extract (336 MB on 2026-12-22) |
+| GET | `https://download.geofabrik.de/europe/romania/romania-latest-free.shp.zip` | Shapefile bundle |
+| GET | `https://download.geofabrik.de/europe/romania/romania-latest-free.gpkg.zip` | GeoPackage bundle |
+| GET | `https://download.geofabrik.de/europe/romania/romania.poly` | Boundary polygon |
+| GET | `https://www.maptiler.com/on-prem-datasets/europe/romania/` | MapTiler datasets (page) |
 | GET | `https://api.maptiler.com/maps/streets/{z}/{x}/{y}.png?key=...` | Tile API (key required) |
+
+`-latest` answers with a redirect to the dated file: use `curl -L`.
 
 ## Authentication
 
@@ -43,7 +46,7 @@ Downloads from Geofabrik: none. MapTiler tile API: API key (free tier available)
 ## Request example
 
 ```bash
-curl -O 'https://download.geofabrik.de/europe/romania-latest.osm.pbf'
+curl -L -O 'https://download.geofabrik.de/europe/romania/romania-latest.osm.pbf'
 ```
 
 ## Response example
@@ -68,6 +71,7 @@ Binary `.osm.pbf` (~250–400 MB).
 
 ## Known issues / gotchas
 
+- **Geofabrik moved the files into `europe/romania/` (2026-12-22).** The old PBF address redirects; the old shapefile address `europe/romania-latest-free.shp.zip` answers 404.
 - ODbL requires attribution and share-alike on derived geodata.
 - PBF file is heavy (~300 MB); plan disk / bandwidth.
 - Geofabrik snapshots are daily; for minutely diffs use OSM main planet replication.
@@ -89,7 +93,7 @@ Binary `.osm.pbf` (~250–400 MB).
 
 ## References
 
-- Geofabrik RO: https://download.geofabrik.de/europe/romania.html
-- MapTiler RO: https://data.maptiler.com/downloads/europe/romania
+- Geofabrik RO: https://download.geofabrik.de/europe/romania/index.html
+- MapTiler RO: https://www.maptiler.com/on-prem-datasets/europe/romania/
 - OSM ODbL: https://opendatacommons.org/licenses/odbl/
-- Last manual verification: 2026-05-27
+- Last manual verification: 2026-12-22 (headers only, files not downloaded)

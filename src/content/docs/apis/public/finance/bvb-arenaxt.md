@@ -6,7 +6,7 @@ institution: Bursa de Valori București (BVB)
 country: RO
 status: gated
 verified_at: 2026-05-27
-links_checked_at: 2026-09-24
+links_checked_at: 2026-12-22
 auth: contract
 protocol: SOAP
 openapi_spec: false

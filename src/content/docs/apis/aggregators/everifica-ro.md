@@ -4,9 +4,9 @@ title: everifica.ro — Free ANAF v9 UI Wrapper
 category: aggregator
 institution: everifica.ro (community/commercial)
 country: RO
-status: active
+status: broken
 verified_at: 2026-05-27
-links_checked_at: 2026-09-24
+links_checked_at: 2026-12-22
 auth: none
 protocol: REST/JSON
 openapi_spec: false
@@ -15,7 +15,7 @@ contract_required: false
 pricing: free
 rate_limit: "implicit (browser-tier)"
 official_docs: https://everifica.ro/
-api_base_url: https://everifica.ro/
+api_base_url: unknown
 last_known_version: unknown
 mandatory_for_business: false
 ---
@@ -30,8 +30,7 @@ Free Romanian VAT verification site — a thin web UI wrapping ANAF VAT WS v9. U
 
 | Method | URL | Purpose |
 |--------|-----|---------|
-| GET | `https://everifica.ro/` | UI form (CUI input) |
-| (Internal) | undocumented AJAX | Fetches ANAF v9 server-side |
+| GET | `https://everifica.ro/` | Website with guides and links to official checks |
 
 ## Authentication
 
@@ -39,15 +38,11 @@ None.
 
 ## Request example
 
-```bash
-# No public API — example below is hypothetical (inspect Network tab)
-curl 'https://everifica.ro/check?cui=14399840' \
-  -H 'User-Agent: Mozilla/5.0 ...'
-```
+None: there is no programmatic interface. Call [`anaf-vat-v9`](/anaf-vat-v9/) directly.
 
 ## Response example
 
-HTML page with ANAF v9 data rendered. JSON response not documented.
+n/a
 
 ## Existing SDKs / wrappers
 
@@ -65,6 +60,7 @@ HTML page with ANAF v9 data rendered. JSON response not documented.
 
 ## Known issues / gotchas
 
+- On 2026-12-22 the home page describes the site as a set of guides (RCA, vignette, ITP, CNAS, CUI, local taxes) that link to the official platforms.
 - Not an API; using it as one is fragile and impolite
 - Better path: call ANAF v9 directly (free, 1 req/s, 100 CUI/req)
 - ToS unclear regarding automated scraping

@@ -4,9 +4,9 @@ title: BNR ROBOR / ROBID Reference Rates
 category: finance
 institution: Banca Națională a României
 country: RO
-status: active
+status: stale
 verified_at: 2026-05-27
-links_checked_at: 2026-09-24
+links_checked_at: 2026-12-22
 auth: none
 protocol: static_files
 openapi_spec: false
@@ -14,8 +14,8 @@ sandbox_available: false
 contract_required: false
 pricing: free
 rate_limit: none_documented
-official_docs: https://www.bnr.ro/files/d/Legislatie/En/RRR.pdf
-api_base_url: https://www.bnr.ro
+official_docs: https://www.bnr.ro/1074-baza-de-date-interactiva
+api_base_url: unknown
 last_known_version: unknown
 mandatory_for_business: false
 ---
@@ -30,12 +30,11 @@ There is no dedicated REST API — the rates are published via the daily bulleti
 
 ## Endpoints
 
+BNR rebuilt its site in 2026 and every address previously listed here (`Quotations-of-the-BNR-12.aspx`, `Cotatii-de-piata--BNR-1738.aspx`, the rules PDF) now redirects to the home page. No direct machine-readable address for ROBOR was found on the new site. Start from the interactive database:
+
 | Method | URL | Purpose |
 |--------|-----|---------|
-| GET | `https://www.bnr.ro/Quotations-of-the-BNR-12.aspx` (English) / `https://www.bnr.ro/Cotatii-de-piata--BNR-1738.aspx` (RO) | Daily quotations page |
-| GET | Series links on the Interactive DB | Historical CSV per tenor |
-
-Exact CSV URLs vary; resolve from the page each time.
+| GET | `https://www.bnr.ro/1074-baza-de-date-interactiva` | Interactive statistics database (HTML) |
 
 ## Authentication
 
@@ -43,9 +42,7 @@ None.
 
 ## Request example
 
-```bash
-curl -A 'Mozilla/5.0' 'https://www.bnr.ro/Quotations-of-the-BNR-12.aspx'
-```
+None verified on the new site. If you know a stable address for the daily fixing, please open a pull request.
 
 ## Response example
 
@@ -67,6 +64,7 @@ HTML table with the day's ROBID/ROBOR per tenor.
 
 ## Known issues / gotchas
 
+- **Documented pages are gone (2026-12-22).** They answer 302 to `https://www.bnr.ro/`, so naive checks see HTTP 200.
 - ROBOR is being phased out for consumer products — confirm relevance for the use-case
 - Page structure may change — implement defensive HTML parsing or rely on CSV downloads
 - No machine-readable RSS / webhook — schedule a poller after BNR's typical 11:00 EET publication
@@ -87,6 +85,5 @@ HTML table with the day's ROBID/ROBOR per tenor.
 
 ## References
 
-- ROBOR RRR rules PDF: https://www.bnr.ro/files/d/Legislatie/En/RRR.pdf
-- Daily quotations: https://www.bnr.ro/Quotations-of-the-BNR-12.aspx
+- BNR interactive database: https://www.bnr.ro/1074-baza-de-date-interactiva
 - Last manual verification: 2026-05-27

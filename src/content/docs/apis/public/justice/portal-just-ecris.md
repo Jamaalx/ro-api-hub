@@ -5,7 +5,7 @@ category: justice
 institution: Ministerul Justiției (MJ)
 country: RO
 status: active
-verified_at: 2026-05-27
+verified_at: 2026-12-22
 links_checked_at: 2026-09-24
 auth: none
 protocol: SOAP
@@ -48,7 +48,7 @@ curl -X POST 'http://portalquery.just.ro/query.asmx' \
 <soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
  <soap:Body>
   <CautareDosare xmlns="portalquery.just.ro">
-   <numarDosar>1234/2024</numarDosar>
+   <numarDosar>1234/2/2024</numarDosar>
   </CautareDosare>
  </soap:Body>
 </soap:Envelope>'
@@ -82,6 +82,8 @@ curl -X POST 'http://portalquery.just.ro/query.asmx' \
 
 ## Known issues / gotchas
 
+- **Use the full case number, with the court code** (`1234/2/2024`). The short form `1234/2024`, used in the example here before, returned six files on 2026-12-22 and none of them had that number.
+- Answers name natural persons. Storing or republishing them has GDPR consequences.
 - `portal.just.ro` HTTPS has TLS cert issues (some clients fail validation) — the SOAP endpoint is HTTP, so no TLS pain there.
 - SOAP responses are verbose; consider XML→JSON normalization in your wrapper.
 - Undocumented rate behaviour — back off aggressively to avoid IP blocks.
@@ -106,4 +108,4 @@ curl -X POST 'http://portalquery.just.ro/query.asmx' \
 - Web search: https://portal.just.ro/SitePages/dosare.aspx
 - WSDL: http://portalquery.just.ro/query.asmx?WSDL
 - Stale SDK: https://github.com/sibies/Just.Net
-- Last manual verification: 2026-05-27
+- Last manual verification: 2026-12-22

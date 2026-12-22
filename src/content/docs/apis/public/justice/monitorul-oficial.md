@@ -6,7 +6,7 @@ institution: Regia Autonomă Monitorul Oficial (RAMO)
 country: RO
 status: active
 verified_at: 2026-10-18
-links_checked_at: 2026-09-24
+links_checked_at: 2026-12-22
 auth: none
 protocol: REST/JSON
 openapi_spec: false

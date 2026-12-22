@@ -17,14 +17,16 @@ hero:
 
 ## De ce ro-api-hub?
 
-Până acum, ca să integrezi API-uri românești trebuia să cauți prin 100 de PDF-uri ANAF, să întrebi pe forumuri unde e documentația BNR, să te lupți cu certificatele CNAS, sau să plătești agregatori comerciali închiși. **ro-api-hub** rezolvă asta: **129 de API-uri catalogate**, fiecare cu endpoint, autentificare, sample-uri de cod, SDK-uri existente și capcane cunoscute — plus un `catalog.json` cu toate, direct din repo.
+Până acum, ca să integrezi API-uri românești trebuia să cauți prin 100 de PDF-uri ANAF, să întrebi pe forumuri unde e documentația BNR, să te lupți cu certificatele CNAS, sau să plătești agregatori comerciali închiși. **ro-api-hub** rezolvă asta: un catalog cu o fișă per serviciu, fiecare cu endpoint, autentificare, sample-uri de cod, SDK-uri existente și capcane cunoscute — plus un `catalog.json` cu toate, direct din repo.
 
 ## Ce găsești aici
 
-Numărătoare după câmpul `status:` din cele 129 de fișe (după verificarea linkurilor din 2026-09-24):
+<!-- generated:home-status -->
+**130 de API-uri catalogate**, după câmpul `status:` din fișe:
 
-- ✅ **90 API-uri active**
-- 🔒 8 servicii gated (contract / cert / WAF) — cu instrucțiuni cum accesezi
-- ⚠️ 11 servicii stale — marcate clar, cu alternative recomandate unde există
-- ❌ 13 servicii fără API public — cu pattern de scraping (Playwright/Camoufox) ca fallback
-- 🚨 7 servicii suspendate sau dispărute (RAR Auto Pass, Geoportal și MyEterra ANCPI după atacul ransomware, e-guvernare.ro înlocuit de ROePAS, CivicHQ, PSD2 OTP și Alpha Bank după fuziuni) — detalii pe fiecare fișă
+- 84 active
+- 12 învechite, marcate clar
+- 10 cu acces condiționat (contract, certificat sau browser real)
+- 16 fără API public
+- 8 suspendate sau dispărute
+<!-- /generated -->

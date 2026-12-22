@@ -4,7 +4,7 @@ title: INHGA — Hydrological Bulletins
 category: geo
 institution: Institutul Național de Hidrologie și Gospodărire a Apelor (INHGA)
 country: RO
-status: active
+status: gated
 verified_at: 2026-05-27
 links_checked_at: 2026-09-24
 auth: none
@@ -65,6 +65,7 @@ None known.
 
 ## Known issues / gotchas
 
+- **Cloudflare challenge (2026-12-22):** plain HTTP clients get 403 "Just a moment...". A real browser is needed.
 - No formal API — content is HTML index + PDF/XML files
 - Bulletin URL patterns include dates; scrapers should handle 404s gracefully on weekends/holidays
 - Coordinate with INHGA for any commercial reuse

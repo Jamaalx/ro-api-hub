@@ -5,7 +5,8 @@ category: community
 institution: companiidestat.ro (independent data-journalism project)
 country: RO
 status: active
-verified_at: 2026-10-18
+verified_at: 2026-12-22
+links_checked_at: 2026-12-22
 auth: none
 protocol: static_files
 openapi_spec: true
@@ -122,4 +123,4 @@ None. Plain JSON over GET.
 - Documentation: https://companiidestat.ro/date/
 - Manifest: https://companiidestat.ro/date/v1/index.json
 - Methodology: https://companiidestat.ro/metodologie/
-- Last manual verification: 2026-10-18
+- Last manual verification: 2026-12-22

@@ -4,18 +4,21 @@ Briefing for AI coding agents (OpenAI Codex, Cursor, Claude Code, GitHub Copilot
 
 ## What this repo is
 
-`ro-api-hub` — the comprehensive open-source library of Romanian APIs (fiscal, finance, banks, couriers, health, transport, etc.). 129 services catalogued, one MD per service with structured YAML frontmatter, exported to `catalog.json` (`npm run catalog`). Tutorials, OpenAPI specs, SDKs and an MCP server are planned, not built.
+`ro-api-hub` — the comprehensive open-source library of Romanian APIs (fiscal, finance, banks, couriers, health, transport, etc.). One MD per service with structured YAML frontmatter, exported to `catalog.json` (`npm run catalog`). A local MCP server lives in `mcp/server.mjs`. Tutorials, OpenAPI specs and SDKs are planned, not built.
 
 Built with **Astro Starlight + starlight-llms-txt**.
 
 ## Common tasks
 
 ```bash
-# Node 22.12+ required (Astro 7)
+# Node 22.23.4+ required (Astro 7)
 npm install     # install deps
 npm run dev     # local dev server (http://localhost:4321)
 npm run build   # production build → ./dist/
 npm run preview # preview the production build locally
+npm test        # offline tests: scripts and MCP server
+npm run catalog # regenerate catalog.json and every counter; commit the result
+npm run probe   # live functional test of the keyless APIs in scripts/probes.json
 ```
 
 ## Repo structure
@@ -30,12 +33,15 @@ ro-api-hub/
 │           ├── index.md       ← homepage (splash)
 │           ├── contributing.md
 │           ├── ai-agents.md
-│           └── apis/          ← 129 per-service MDs across 27 categories
+│           └── apis/          ← one MD per service, by category
 │               ├── index.md
 │               ├── public/{fiscal,finance,...}/{slug}.md
 │               ├── private/{banks,payments,...}/{slug}.md
 │               ├── aggregators/{slug}.md
 │               └── community/{slug}.md
+├── mcp/server.mjs             ← MCP server (stdio, one file, no dependencies)
+├── scripts/                   ← catalogue, link checker, probes (probes.json)
+├── test/                      ← node:test, no network
 ├── public/                    ← static (robots.txt, ai.txt, favicons)
 ├── AGENTS.md                  ← this file
 └── README.md
@@ -87,12 +93,14 @@ Body sections (in order): Overview · Endpoints · Authentication · Request exa
 3. Copy structure from a similar existing entry (e.g. `apis/public/fiscal/anaf-vat-v9.md`)
 4. Fill all frontmatter — `unknown` is allowed but not preferred
 5. Verify the docs URL actually loads
-6. Run `npm run build` locally to confirm schema validation passes
+6. If it needs no key, add a probe to `scripts/probes.json` and run `npm run probe -- --only <slug>`
+7. Add a row to `src/content/docs/apis/index.md`, run `npm run catalog`, commit the result. Never edit counters by hand: the blocks between `<!-- generated:... -->` markers are rewritten
+8. Run `npm run build` locally to confirm schema validation passes
 
 ## When asked to "verify a service"
 
 1. WebFetch the `official_docs` URL → confirm it's alive
-2. WebFetch the `api_base_url` (or a known sample endpoint) → confirm it responds
+2. Send the documented request and compare the **body**, not only the status. Rebuilt sites answer old addresses with a redirect to the home page and HTTP 200
 3. Note any deprecation banners or version bumps
 4. Update `status`, `last_known_version`, `verified_at`
 
@@ -106,5 +114,4 @@ Body sections (in order): Overview · Endpoints · Authentication · Request exa
 
 ## Linked projects (out of scope here, but related)
 
-- `C:\Users\alexd\ro-api-hub-research\` — original research output (consolidated catalogues + verification reports)
 - See `templates/api-service.md` for the canonical per-service template

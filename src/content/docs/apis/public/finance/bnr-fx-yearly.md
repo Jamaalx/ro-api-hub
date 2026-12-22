@@ -5,8 +5,8 @@ category: finance
 institution: Banca Națională a României
 country: RO
 status: active
-verified_at: 2026-05-27
-links_checked_at: 2026-09-24
+verified_at: 2026-12-22
+links_checked_at: 2026-12-22
 auth: none
 protocol: REST/XML
 openapi_spec: false
@@ -14,8 +14,8 @@ sandbox_available: false
 contract_required: false
 pricing: free
 rate_limit: none_documented
-official_docs: https://www.bnr.ro/Cursurile-pietei-valutare-in-format-XML-3424-Mobile.aspx
-api_base_url: https://www.bnr.ro/files/xml/years/
+official_docs: https://www.bnr.ro/23988-cursurile-pietei-valutare-in-format-xml
+api_base_url: https://curs.bnr.ro/files/xml/years/
 last_known_version: "current"
 mandatory_for_business: false
 ---
@@ -30,7 +30,7 @@ For long-term backfills (audit, year-end reporting, retroactive invoicing), BNR 
 
 | Method | URL | Purpose |
 |--------|-----|---------|
-| GET | `https://www.bnr.ro/files/xml/years/nbrfxrates{YEAR}.xml` | All rates for `{YEAR}` (e.g. `2024`, `2025`, `2026`) |
+| GET | `https://curs.bnr.ro/files/xml/years/nbrfxrates{YEAR}.xml` | All rates for `{YEAR}` (e.g. `2024`, `2025`, `2026`) |
 
 ## Authentication
 
@@ -39,23 +39,22 @@ None.
 ## Request example
 
 ```bash
-curl 'https://www.bnr.ro/files/xml/years/nbrfxrates2025.xml' -o bnr-2025.xml
+curl 'https://curs.bnr.ro/files/xml/years/nbrfxrates2025.xml' -o bnr-2025.xml
 ```
 
 ## Response example
 
 ```xml
 <DataSet xmlns="http://www.bnr.ro/xsd">
-  <Header>
-    <PublishingDate>2025-12-31</PublishingDate>
-  </Header>
   <Body>
-    <Cube date="2025-12-31"><Rate currency="EUR">4.9712</Rate>...</Cube>
-    <Cube date="2025-12-30"><Rate currency="EUR">4.9695</Rate>...</Cube>
-    <!-- ~250 working days -->
+    <Cube date="2025-01-03">...</Cube>
+    <!-- one per working day, oldest first -->
+    <Cube date="2025-12-31">...</Cube>
   </Body>
 </DataSet>
 ```
+
+Tested 2026-12-22 with 2005, 2020, 2024, 2025 and 2026.
 
 ## Existing SDKs / wrappers
 
@@ -71,6 +70,11 @@ For analytical use, also see `gov2-ro/tempo-ins-dump` patterns (DuckDB + Parquet
 
 ## Known issues / gotchas
 
+- The first year available is 2005; 2004 answers 502.
+- Files up to 2025 use the namespace `http://www.bnr.ro/xsd`, the 2026 file uses `https://www.bnr.ro/xsd`. Match on local names.
+- Days are listed oldest first, the opposite of the 10-day feed.
+- **The host changed (seen 2026-12-22):** the feed lives on `curs.bnr.ro`. The old `https://www.bnr.ro/files/xml/years/nbrfxrates{YEAR}.xml` answers 302 to the BNR home page, so a client that follows redirects gets **HTTP 200 with HTML**, not an error. Check the content type or the root element (`<DataSet`) before parsing.
+- HTTPS only: `http://curs.bnr.ro` did not answer when tested.
 - Current year's file is incrementally updated — re-fetch daily
 - Older closed years are immutable — safe to cache forever
 - Same multiplier=100 quirks as the daily feed
@@ -91,5 +95,5 @@ For analytical use, also see `gov2-ro/tempo-ins-dump` patterns (DuckDB + Parquet
 
 ## References
 
-- Landing page: https://www.bnr.ro/Cursurile-pietei-valutare-in-format-XML-3424-Mobile.aspx
-- Last manual verification: 2026-05-27
+- Landing page: https://www.bnr.ro/23988-cursurile-pietei-valutare-in-format-xml
+- Last manual verification: 2026-12-22

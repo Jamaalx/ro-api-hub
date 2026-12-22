@@ -5,7 +5,7 @@ category: aggregator
 institution: HoReCaOS (registru.horecaos.org)
 country: RO
 status: active
-links_checked_at: 2026-09-24
+links_checked_at: 2026-12-22
 auth: api_key
 protocol: REST/JSON
 openapi_spec: false

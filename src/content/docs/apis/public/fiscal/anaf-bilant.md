@@ -5,7 +5,8 @@ category: fiscal
 institution: ANAF (Agenția Națională de Administrare Fiscală)
 country: RO
 status: active
-verified_at: 2026-10-18
+verified_at: 2026-12-22
+links_checked_at: 2026-12-22
 auth: none
 protocol: REST/JSON
 openapi_spec: false
@@ -143,4 +144,4 @@ When nothing is found (unknown CUI, year without data) the service still answers
 - ANAF synchronous web services index: https://static.anaf.ro/static/10/Anaf/Informatii_R/Servicii_web/servicii_sincron.html
 - Bulk equivalent on data.gov.ro: https://data.gov.ro/dataset/situatii_financiare_2024
 - Used in production by companiidestat.ro to complete the balance sheets of state-owned companies
-- Last manual verification: 2026-10-18
+- Last manual verification: 2026-12-22

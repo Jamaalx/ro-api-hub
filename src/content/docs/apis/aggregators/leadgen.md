@@ -5,7 +5,8 @@ category: aggregator
 institution: Leadgen (commercial)
 country: RO
 status: active
-verified_at: 2026-12-01
+verified_at: 2026-12-22
+links_checked_at: 2026-12-22
 auth: api_key
 protocol: REST/JSON
 openapi_spec: true
@@ -15,7 +16,7 @@ pricing: freemium
 rate_limit: "5 lookups/day per IP without a key; 50/day with a free key; reset 00:00 Europe/Bucharest"
 official_docs: https://leadgen-api.adrianhomelab.com/en/docs
 api_base_url: https://leadgen-api.adrianhomelab.com/
-last_known_version: "2.9.0"
+last_known_version: "2.12.0"
 mandatory_for_business: false
 ---
 
@@ -159,4 +160,4 @@ The live answer also carries Romanian activity names (`activity`) and Rev.3 clas
 - Free key: https://leadgen-api.adrianhomelab.com/en/start (RO: https://leadgen-api.adrianhomelab.com/start)
 - CAEN Rev.3 check by CUI (web): https://leadgen.adrianhomelab.com/verificare-caen-rev3
 - INS correspondence table CAEN Rev.2 – Rev.3, September 2026: https://insse.ro/cms/files/CAEN/Tabel-Corespondenta-CAEN-Rev.2-CAEN-Rev.3_septembrie-2026.xlsx
-- Last manual verification: 2026-12-01 (`/usage`, `/health`, `/lookup_business` by CUI and by name, without a key)
+- Last manual verification: 2026-12-22 (`/usage`, `/health`, `/lookup_business` by CUI, `/financials` without a key)

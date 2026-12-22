@@ -6,7 +6,7 @@ institution: Nuvei Corporation (acquired Smart2Pay 2021)
 country: RO
 status: active
 verified_at: 2026-05-27
-links_checked_at: 2026-09-24
+links_checked_at: 2026-12-22
 auth: api_key
 protocol: REST/JSON
 openapi_spec: true
@@ -14,7 +14,7 @@ sandbox_available: true
 contract_required: true
 pricing: pay_as_you_go
 rate_limit: unknown
-official_docs: https://docs-apm.nuvei.com/
+official_docs: https://docs.nuvei.com/documentation/apms-overview/apm-integrations/
 api_base_url: unknown
 last_known_version: "Nuvei APM v1"
 mandatory_for_business: false
@@ -24,7 +24,7 @@ mandatory_for_business: false
 
 ## Overview
 
-Smart2Pay was a Romanian/Dutch alternative-payment-methods aggregator (200+ APMs across 100+ countries), acquired by Nuvei in 2021. The platform now lives under `docs-apm.nuvei.com` (APM = Alternative Payment Methods) and retains the Smart2Pay SDKs on GitHub.
+Smart2Pay was a Romanian/Dutch alternative-payment-methods aggregator (200+ APMs across 100+ countries), acquired by Nuvei in 2021. The platform now lives in the Nuvei documentation (APM = Alternative Payment Methods) and retains the Smart2Pay SDKs on GitHub.
 
 ## Endpoints
 
@@ -86,6 +86,6 @@ curl -X POST 'https://apitest.smart2pay.com/v1/payments' \
 
 ## References
 
-- Official: https://docs-apm.nuvei.com/
+- Official: https://docs.nuvei.com/documentation/apms-overview/apm-integrations/
 - SDKs: https://github.com/Smart2Pay
 - Last manual verification: 2026-05-27

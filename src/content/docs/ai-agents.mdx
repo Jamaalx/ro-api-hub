@@ -10,7 +10,7 @@ Toate datele din ro-api-hub sunt text simplu: o fișă Markdown per API, cu fron
 
 ## catalog.json (cel mai simplu)
 
-Un singur fișier JSON cu toate cele 125 de servicii (slug, categorie, status, auth, sandbox, URL-uri de documentație, linkul spre fișă). E comis în repo, deci merge direct de pe GitHub, fără niciun site:
+Un singur fișier JSON cu toate serviciile (slug, categorie, status, auth, sandbox, URL-uri de documentație, linkul spre fișă). E comis în repo, deci merge direct de pe GitHub, fără niciun site:
 
 <Code lang="bash" code={`curl -s ${RAW_CATALOG_URL} | jq '.services[] | select(.auth == "none" and .status == "active") | .slug'`} />
 
@@ -39,9 +39,23 @@ Adresa publică a site-ului e configurabilă (`SITE_URL`); pentru build-ul acest
 
 Fără site, dă-i agentului direct fișele din repo: `src/content/docs/apis/**`.
 
-## MCP server — planificat, nu există încă
+## Server MCP
 
-Un server MCP care să expună catalogul ca tools (`search_apis`, `get_api`, `list_by_status` …) e **planificat**. Nu există azi niciun endpoint `/mcp`. Până atunci, `catalog.json` + fișele Markdown acoperă același lucru pentru orice agent care poate face un `fetch`.
+`mcp/server.mjs` este un singur fișier, fără dependențe, pentru Node 20+. Rulează local, prin stdio, și nu cere nicio cheie:
+
+```bash
+git clone --depth 1 https://github.com/Jamaalx/ro-api-hub
+claude mcp add ro-api-hub -- node "$PWD/ro-api-hub/mcp/server.mjs"
+```
+
+| Unealtă | Ce face |
+|---|---|
+| `search_apis`, `get_api`, `list_categories` | caută în catalog și citește fișele |
+| `anaf_company` | denumire, adresă, TVA, stare fiscală, după CUI (direct de la ANAF) |
+| `anaf_balance_sheet` | indicatori din bilanț, pe an (direct de la ANAF) |
+| `bnr_exchange_rate` | cursul BNR din orice zi începând cu 2005, cu conversie |
+
+Toate uneltele doar citesc. Nu există un server găzduit de noi: cererile pleacă de pe calculatorul tău direct la ANAF, BNR sau GitHub.
 
 ## Crawlere AI
 

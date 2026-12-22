@@ -5,8 +5,8 @@ category: fiscal
 institution: ANAF (Agenția Națională de Administrare Fiscală)
 country: RO
 status: active
-verified_at: 2026-05-27
-links_checked_at: 2026-09-24
+verified_at: 2026-12-22
+links_checked_at: 2026-12-22
 auth: none
 protocol: REST/JSON
 openapi_spec: false
@@ -15,7 +15,7 @@ contract_required: false
 pricing: free
 rate_limit: "1 req/s, max 100 CUI per request"
 official_docs: https://static.anaf.ro/static/10/Anaf/Informatii_R/Servicii_web/doc_WS_V9.txt
-api_base_url: https://webservicesp.anaf.ro/PlatitorTvaRest/api/v9/ws/tva
+api_base_url: https://webservicesp.anaf.ro/api/PlatitorTvaRest/v9/tva
 last_known_version: "v9"
 mandatory_for_business: false
 ---
@@ -30,7 +30,7 @@ Synchronous public web service published by ANAF that returns fiscal status for 
 
 | Method | URL | Purpose |
 |--------|-----|---------|
-| POST | `https://webservicesp.anaf.ro/PlatitorTvaRest/api/v9/ws/tva` | Lookup up to 100 CUI for a given date |
+| POST | `https://webservicesp.anaf.ro/api/PlatitorTvaRest/v9/tva` | Lookup up to 100 CUI for a given date |
 
 ## Authentication
 
@@ -39,38 +39,44 @@ None. Public, anonymous endpoint. Rate-limit enforced at the network layer (1 re
 ## Request example
 
 ```bash
-curl -X POST 'https://webservicesp.anaf.ro/PlatitorTvaRest/api/v9/ws/tva' \
+curl -X POST 'https://webservicesp.anaf.ro/api/PlatitorTvaRest/v9/tva' \
   -H 'Content-Type: application/json' \
-  -d '[{"cui": 43990858, "data": "2026-05-27"}]'
+  -d '[{"cui": 2816464, "data": "2026-12-22"}]'
 ```
 
 ## Response example
 
+Tested 2026-12-22, address and contact fields shortened:
+
 ```json
 {
-  "cod": 200,
-  "message": "SUCCESS",
   "found": [
     {
       "date_generale": {
-        "cui": 43990858,
-        "denumire": "FORTITUDO VINCIT SRL",
-        "adresa": "...",
-        "scpTVA": true,
-        "data_inceput_ScpTVA": "2021-04-01",
-        "statusInactivi": false
+        "data": "2026-12-22",
+        "cui": 2816464,
+        "denumire": "DEDEMAN SRL",
+        "adresa": "JUD. BACĂU, MUN. BACĂU, ...",
+        "nrRegCom": "",
+        "stare_inregistrare": "INREGISTRAT din data 27.01.1993",
+        "data_inregistrare": "1993-01-27",
+        "cod_CAEN": "4752",
+        "statusRO_e_Factura": true,
+        "data_inreg_Reg_RO_e_Factura": "2022-07-01"
       },
-      "inregistrare_scop_Tva": { "scpTVA": true },
-      "inregistrare_RTVAI": { "statusTvaIncasare": false },
-      "stare_inactiv": { "statusInactivi": false },
-      "inregistrare_SplitTVA": { "statusSplitTVA": false },
-      "adresa_sediu_social": { },
-      "adresa_domiciliu_fiscal": { }
+      "inregistrare_scop_Tva": { "scpTVA": true, "perioade_TVA": [ { "data_inceput_ScpTVA": "1993-07-01", "data_sfarsit_ScpTVA": "", "data_anul_imp_ScpTVA": "", "mesaj_ScpTVA": "" } ] },
+      "inregistrare_RTVAI": { "statusTvaIncasare": false, "dataInceputTvaInc": "", "dataSfarsitTvaInc": "" },
+      "stare_inactiv": { "statusInactivi": false, "dataInactivare": "", "dataReactivare": "", "dataRadiere": "" },
+      "inregistrare_SplitTVA": { "statusSplitTVA": false, "dataInceputSplitTVA": "", "dataAnulareSplitTVA": "" },
+      "adresa_sediu_social": { "sdenumire_Judet": "...", "sdenumire_Localitate": "...", "scod_Postal": "..." },
+      "adresa_domiciliu_fiscal": { "ddenumire_Judet": "...", "ddenumire_Localitate": "...", "dcod_Postal": "..." }
     }
   ],
   "notFound": []
 }
 ```
+
+VAT status is `inregistrare_scop_Tva.scpTVA`. CUIs that are not in the register come back as bare numbers in `notFound`.
 
 ## Existing SDKs / wrappers
 
@@ -92,19 +98,22 @@ curl -X POST 'https://webservicesp.anaf.ro/PlatitorTvaRest/api/v9/ws/tva' \
 
 ## Known issues / gotchas
 
+- **The path changed.** `https://webservicesp.anaf.ro/PlatitorTvaRest/api/v9/ws/tva`, still found in many blog posts and older SDKs, returns an HTML 404 page (checked 2026-12-22). The working path, also the one in the official documentation, is `https://webservicesp.anaf.ro/api/PlatitorTvaRest/v9/tva`.
+- The official documentation shows `cod` and `message` at the top level; the live answer has only `found` and `notFound`. Do not test for `cod == 200`.
+- `perioade_TVA` is an array (empty for companies that were never VAT payers), although the documentation draws it as an object.
+- Fields can be empty strings, `nrRegCom` included (see the example).
+- v8 is retired since 2025-05-01 and no longer answers.
 - 1 req/s hard limit — bursts get 429/connection-reset; batch up to 100 CUI per call
 - Date must be ISO `YYYY-MM-DD`
 - `cui` must be numeric (no `RO` prefix); strip leading zeros
-- Endpoint returns `cod: 200` on success even when nothing is found — check `found`/`notFound` arrays
 - Schema occasionally extended with new sub-objects without version bump — be lenient in parsers
-- v8 still answers but is officially retired 2025-05-01 — DO NOT use v8 in new code
 
 ## Tutorial seeds (for content pipeline)
 
 - "Verifică un CUI românesc în Node.js cu ANAF v9 în 10 linii"
 - "Batch lookup 1000 CUIs respecting ANAF's 1 rps limit (queue patterns)"
 - "Caching ANAF v9 responses with Redis & stale-while-revalidate"
-- "Why your e-Factura SDK still calls v8 — and how to migrate"
+- "Why your ANAF client gets a 404: the v9 path that changed"
 
 ## ro-api-hub integration plan
 
@@ -119,4 +128,4 @@ curl -X POST 'https://webservicesp.anaf.ro/PlatitorTvaRest/api/v9/ws/tva' \
 - Official docs: https://static.anaf.ro/static/10/Anaf/Informatii_R/Servicii_web/doc_WS_V9.txt
 - ANAF web services index: https://www.anaf.ro/anaf/internet/ANAF/servicii_online/
 - Local simulator: https://github.com/aperta-sync/anaf-api-simulator
-- Last manual verification: 2026-05-27
+- Last manual verification: 2026-12-22 (request above, plus an unknown CUI)

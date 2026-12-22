@@ -4,8 +4,9 @@ title: "guvernanta.gov.ro: State-Owned Company Governance Registry"
 category: gov
 institution: Guvernul României
 country: RO
-status: active
+status: suspended
 verified_at: 2026-10-18
+links_checked_at: 2026-12-22
 auth: none
 protocol: static_files
 openapi_spec: false
@@ -119,6 +120,7 @@ None known.
 
 ## Known issues / gotchas
 
+- **In maintenance (2026-12-22):** the site says it is temporarily unavailable "pentru verificarea și actualizarea conținutului publicat". `registry.json` and `top_companii.json` answer 404 with an HTML page. For company data in the meantime see [`companiidestat-ro`](/companiidestat-ro/).
 - **Snapshot, not live.** `generated_at` / `published_at` tell you how old it is. Appointments made after the snapshot are missing, and directors employed under an ordinary labour contract (not a mandate contract) are generally not listed.
 - **Join key is the CUI**, a string in `institutions[].cui`; appointments point to institutions and people by internal `id`.
 - **Pay is monthly gross in lei** (`compensation.gross_ron`); net and EUR fields are mostly null. Some amounts differ from the AMEPIP nominal pay report of August 2025 and from the companies' own AGM decisions, so verify against the source document before quoting a single figure.

@@ -6,7 +6,7 @@ institution: ANAF / Ministerul Finanțelor
 country: RO
 status: active
 verified_at: 2026-05-27
-links_checked_at: 2026-09-24
+links_checked_at: 2026-12-22
 auth: oauth2
 protocol: REST/XML
 openapi_spec: partial

@@ -5,8 +5,8 @@ category: aggregator
 institution: incorpo.ro (commercial, open-source)
 country: RO
 status: active
-verified_at: 2026-05-27
-links_checked_at: 2026-09-24
+verified_at: 2026-12-22
+links_checked_at: 2026-12-22
 auth: none
 protocol: REST/JSON
 openapi_spec: partial
@@ -32,12 +32,12 @@ mandatory_for_business: false
 |--------|-----|---------|
 | MCP | `https://mcp.incorpo.ro/mcp` | MCP transport endpoint (tools/list, tools/call, resources, prompts) |
 
-MCP tools (typical, confirm via `tools/list`):
+Tools returned by `tools/list` on 2026-12-22:
 
-- `search_company` — by name / CUI / CAEN
-- `company_details` — full ONRC + ANAF aggregate
-- `judicial_cases` — Ministry of Justice records linked to entity
-- `validate_cui` — checksum + ANAF active status
+- `search_company` (`query`, `limit`), `company_info` (`cui`), `financial_data` (`cui`, `year`)
+- `court_litigation_check` (company name, file number, institution, date range)
+- `search_law`, `select_law`, `search_in_law`, `scroll_up_law_search_results`, `scroll_down_law_search_results`
+- `search_jurisprudence`; `rejust_authenticate` asks for the user name and password of a ReJust account
 
 ## Authentication
 
@@ -49,17 +49,17 @@ No auth declared on the public landing — server-side throttling expected. Conf
 # MCP HTTP transport (JSON-RPC 2.0)
 curl -X POST https://mcp.incorpo.ro/mcp \
   -H 'Content-Type: application/json' \
+  -H 'Accept: application/json, text/event-stream' \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
 ## Response example
 
-```json
-{
-  "jsonrpc": "2.0",
-  "id": 1,
-  "result": { "tools": [ { "name": "search_company", "description": "..." } ] }
-}
+The answer is a server-sent event, not plain JSON:
+
+```text
+event: message
+data: {"result":{"tools":[{"name":"search_company","description":"..."}]},"jsonrpc":"2.0","id":1}
 ```
 
 ## Existing SDKs / wrappers
@@ -79,7 +79,8 @@ curl -X POST https://mcp.incorpo.ro/mcp \
 
 ## Known issues / gotchas
 
-- MCP transport variants (stdio vs streamable HTTP vs SSE) — confirm which is active
+- `rejust_authenticate` sends ReJust credentials through a third party. Do not use it with an account you care about.
+- Transport is Streamable HTTP; `tools/list` worked without a key and without `initialize` when tested
 - Rate limits not published; aggressive use likely throttled
 - Data freshness depends on incorpo.ro's ingestion cadence vs official ANAF/ONRC
 - License of the open-source repo to be confirmed before forking
@@ -93,16 +94,12 @@ curl -X POST https://mcp.incorpo.ro/mcp \
 
 ## ro-api-hub integration plan
 
-- [ ] Catalogue entry on docs site — flag as primary competitor
-- [ ] Compatibility matrix: ro-api-hub MCP tool names vs incorpo.ro tool names
-- [ ] Decide positioning: superset (more sources) vs deeper (e-Factura, e-Transport, INS, BNR included)
-- [ ] Could fork/wrap as canonical SDK if license permits
-- [ ] Benchmark latency & data freshness vs official endpoints
+- [x] Catalogue entry
 
 ## References
 
 - Landing: https://www.incorpo.ro/en-us/tools/mcp-romania/
 - MCP endpoint: https://mcp.incorpo.ro/mcp
 - GitHub org: https://github.com/incorporo
-- Last manual verification: 2026-05-27
-- **Missing data**: license, exact tool catalogue, rate-limit policy
+- Last manual verification: 2026-12-22 (`tools/list` only)
+- **Missing data**: license, rate-limit policy

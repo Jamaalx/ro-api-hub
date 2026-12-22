@@ -10,12 +10,14 @@ An open-source catalogue of Romanian APIs — public sector (ANAF, BNR, ONRC, CN
 
 | | |
 |---|---|
-| **129 service files** | [`src/content/docs/apis/`](./src/content/docs/apis) — read them on GitHub, grep them, feed them to an LLM |
-| **`catalog.json`** | one JSON index of all 129 services, committed at the repo root → [raw URL](https://raw.githubusercontent.com/Jamaalx/ro-api-hub/main/catalog.json) · [JSON Schema](./public/catalog.schema.json) |
-| **Link checker** | [`scripts/check-apis.mjs`](./scripts/check-apis.mjs) — last run: [`reports/links-2026-09-24.md`](./reports/links-2026-09-24.md) |
+| **Service files** | [`src/content/docs/apis/`](./src/content/docs/apis) — read them on GitHub, grep them, feed them to an LLM |
+| **`catalog.json`** | one JSON index of all services, committed at the repo root → [raw URL](https://raw.githubusercontent.com/Jamaalx/ro-api-hub/main/catalog.json) · [JSON Schema](./public/catalog.schema.json) |
+| **MCP server** | [`mcp/server.mjs`](./mcp/server.mjs) — search the catalogue from Claude, Cursor or any MCP client, plus live lookups at ANAF (company, balance sheet) and BNR (exchange rate). One file, no dependencies, no key |
+| **Functional probes** | [`scripts/probe-apis.mjs`](./scripts/probe-apis.mjs) — sends the documented request to keyless APIs and checks the answer. Last run: [`reports/probes-2026-12-22.md`](./reports/probes-2026-12-22.md) |
+| **Link checker** | [`scripts/check-apis.mjs`](./scripts/check-apis.mjs) — last run: [`reports/links-2026-12-22.md`](./reports/links-2026-12-22.md) |
 | **Static site (optional)** | Astro Starlight: search, sidebar, `llms.txt`. Run it locally with `npm run dev`; not published anywhere yet |
 
-**Not built yet (planned, no dates):** hosted MCP server, REST facades for scrape-only services, our own SDKs, canonical OpenAPI specs. The service files *link to* existing third-party SDKs and specs where they exist — that is all. If you read "MCP" in a service file, it refers to someone else's project.
+**Not built yet (planned, no dates):** REST facades for scrape-only services, our own SDKs, canonical OpenAPI specs. The service files *link to* existing third-party SDKs and specs where they exist — that is all. "MCP" inside a service file refers to someone else's project.
 
 ## Using the catalogue
 
@@ -49,22 +51,23 @@ Dates: **`verified_at`** is when someone actually exercised the API. **`links_ch
 From [`anaf-vat-v9.md`](https://github.com/Jamaalx/ro-api-hub/blob/main/src/content/docs/apis/public/fiscal/anaf-vat-v9.md):
 
 ```bash
-curl -X POST 'https://webservicesp.anaf.ro/PlatitorTvaRest/api/v9/ws/tva' \
+curl -X POST 'https://webservicesp.anaf.ro/api/PlatitorTvaRest/v9/tva' \
   -H 'Content-Type: application/json' \
-  -d '[{"cui": 43990858, "data": "2026-09-24"}]'
+  -d '[{"cui": 2816464, "data": "2026-12-22"}]'
 ```
 
-Up to 100 CUIs per call, ~1 req/s. The file lists the response shape, the SDKs that wrap it (PHP, TS, Go …) and the gotchas.
+Up to 100 CUIs per call, 1 request per second. The older path `/PlatitorTvaRest/api/v9/ws/tva`, still found in many tutorials, answers 404. The file lists the response shape, the SDKs that wrap it (PHP, TS, Go …) and the gotchas.
 
 ### Browse by category
 
+<!-- generated:readme-categories -->
 | Sector | Category | Services | `active` |
 |---|---|---:|---:|
 | public | [Elections (AEP)](https://github.com/Jamaalx/ro-api-hub/tree/main/src/content/docs/apis/public/elections) | 1 | 1 |
-| public | [Finance (BNR, ASF, BVB)](https://github.com/Jamaalx/ro-api-hub/tree/main/src/content/docs/apis/public/finance) | 8 | 5 |
+| public | [Finance (BNR, ASF, BVB)](https://github.com/Jamaalx/ro-api-hub/tree/main/src/content/docs/apis/public/finance) | 8 | 3 |
 | public | [Fiscal (ANAF)](https://github.com/Jamaalx/ro-api-hub/tree/main/src/content/docs/apis/public/fiscal) | 11 | 9 |
-| public | [Geo / meteo (ANCPI, ANM, ANAR)](https://github.com/Jamaalx/ro-api-hub/tree/main/src/content/docs/apis/public/geo) | 9 | 6 |
-| public | [Gov portals](https://github.com/Jamaalx/ro-api-hub/tree/main/src/content/docs/apis/public/gov) | 4 | 3 |
+| public | [Geo / meteo (ANCPI, ANM, ANAR)](https://github.com/Jamaalx/ro-api-hub/tree/main/src/content/docs/apis/public/geo) | 9 | 4 |
+| public | [Gov portals](https://github.com/Jamaalx/ro-api-hub/tree/main/src/content/docs/apis/public/gov) | 4 | 1 |
 | public | [Health (CNAS)](https://github.com/Jamaalx/ro-api-hub/tree/main/src/content/docs/apis/public/health) | 4 | 4 |
 | public | [Identity (ROeID, STS)](https://github.com/Jamaalx/ro-api-hub/tree/main/src/content/docs/apis/public/identity) | 3 | 2 |
 | public | [Justice](https://github.com/Jamaalx/ro-api-hub/tree/main/src/content/docs/apis/public/justice) | 2 | 2 |
@@ -85,10 +88,33 @@ Up to 100 CUIs per call, ~1 req/s. The file lists the response shape, the SDKs t
 | private | [Payments](https://github.com/Jamaalx/ro-api-hub/tree/main/src/content/docs/apis/private/payments) | 6 | 6 |
 | private | [SMS](https://github.com/Jamaalx/ro-api-hub/tree/main/src/content/docs/apis/private/sms) | 1 | 1 |
 | private | [Telecom](https://github.com/Jamaalx/ro-api-hub/tree/main/src/content/docs/apis/private/telecom) | 4 | 1 |
-| — | [Aggregators](https://github.com/Jamaalx/ro-api-hub/tree/main/src/content/docs/apis/aggregators) | 10 | 8 |
+| — | [Aggregators](https://github.com/Jamaalx/ro-api-hub/tree/main/src/content/docs/apis/aggregators) | 11 | 8 |
 | — | [Community SDKs / datasets](https://github.com/Jamaalx/ro-api-hub/tree/main/src/content/docs/apis/community) | 10 | 6 |
+<!-- /generated -->
 
-Status totals (from the frontmatter, after the 2026-09-24 link check): **90 active · 11 stale · 8 gated · 13 broken (no public API) · 7 suspended**. The full editorial index with notes per service is [`apis/index.md`](./src/content/docs/apis/index.md).
+<!-- generated:readme-total -->
+**130 services** in 27 categories: 84 active · 12 stale · 10 gated · 16 broken · 8 suspended. 20 of them were last tested on 2026-12-22.
+<!-- /generated -->
+
+ The full editorial index with notes per service is [`apis/index.md`](./src/content/docs/apis/index.md).
+
+### MCP server
+
+```bash
+git clone --depth 1 https://github.com/Jamaalx/ro-api-hub
+claude mcp add ro-api-hub -- node "$PWD/ro-api-hub/mcp/server.mjs"
+```
+
+Any other MCP client: command `node`, argument the absolute path of `mcp/server.mjs`. Needs Node 20 or newer, and nothing to install.
+
+| Tool | What it does |
+|---|---|
+| `search_apis` · `get_api` · `list_categories` | search the catalogue and read a service file |
+| `anaf_company` | name, address, VAT and fiscal status by CUI, up to 100 at once, on a given date |
+| `anaf_balance_sheet` | public indicators of the annual statements, by CUI and year |
+| `bnr_exchange_rate` | BNR reference rate for any day since 2005, with conversion to lei |
+
+All tools are read-only. Requests go from your machine straight to ANAF, BNR or GitHub: there is no server of ours in between, and nothing is logged. CUIs are checked by control digit before anything is sent.
 
 ### For LLMs and agents
 
@@ -98,15 +124,17 @@ Status totals (from the frontmatter, after the 2026-09-24 link check): **90 acti
 
 ## Running things locally
 
-Requires Node 22.12+.
+Requires Node 22.23.4+.
 
 ```bash
 npm install
 npm run dev              # optional site at http://localhost:4321 (regenerates public/catalog.json first)
 npm run build            # static site in dist/
 npm run check:links      # after build: every internal link in dist/ must resolve
-npm run catalog          # regenerate catalog.json after editing frontmatter — commit it
-npm run check:catalog    # fails if the committed catalog.json is stale
+npm run catalog          # regenerate catalog.json and all counters after editing a service — commit them
+npm run check:catalog    # fails if any of them is out of date
+npm test                 # offline tests for the scripts and the MCP server
+npm run probe            # live functional test of keyless APIs
 npm run check:apis       # live link check -> reports/links-latest.md
 ```
 
@@ -115,12 +143,17 @@ npm run check:apis       # live link check -> reports/links-latest.md
 `node scripts/check-apis.mjs [--write] [--report file.md] [--json file.json] [--only slug,slug]`
 
 - Unauthenticated `HEAD`/`GET` only, 10 s timeout, max 4 requests in flight, max 1 request/second per host, User-Agent `ro-api-hub-checker (+https://github.com/Jamaalx/ro-api-hub)`.
+- A deep link that ends on the site's home page is reported as moved: rebuilt sites often answer every old address that way, with HTTP 200.
 - `official_docs` must answer 2xx/3xx; 401/403/418/429 are reported as "blocked — needs a human", not dead.
 - `api_base_url` is only requested for `auth: none` services (any HTTP status proves the host is alive); for keyed APIs only the hostname is resolved, so no endpoint that needs credentials is ever called.
 - Network failures are retried once, ≥30 s later. Exit code 1 if anything is dead.
 - `--write` sets `links_checked_at` on fully-ok services and adds a dated note under "Known issues" for dead URLs; an `active` service whose host is gone becomes `stale`. Files are never deleted.
 
-A weekly GitHub Actions run ([`check-apis.yml`](./.github/workflows/check-apis.yml)) opens an issue when links die.
+### Probes
+
+A link that answers does not prove that an API works. `npm run probe` sends the documented request of each entry in [`scripts/probes.json`](./scripts/probes.json) and compares the answer with the documented shape: `fail` means wrong or changed data, `blocked` a bot wall, `down` a network problem. `--write` updates `verified_at` for the services that pass. Requests are sent one at a time.
+
+A weekly GitHub Actions run ([`check-apis.yml`](./.github/workflows/check-apis.yml)) runs the probes and the link checker and keeps one open issue with the problems found.
 
 ### Publishing the site (optional)
 

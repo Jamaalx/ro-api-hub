@@ -6,6 +6,7 @@ institution: Autoritatea pentru Digitalizarea României (ADR)
 country: RO
 status: suspended
 verified_at: 2026-05-27
+links_checked_at: 2026-12-22
 auth: qualified_cert
 protocol: REST/JSON
 openapi_spec: false

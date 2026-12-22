@@ -5,8 +5,8 @@ category: finance
 institution: Banca Națională a României
 country: RO
 status: active
-verified_at: 2026-05-27
-links_checked_at: 2026-09-24
+verified_at: 2026-12-22
+links_checked_at: 2026-12-22
 auth: none
 protocol: REST/XML
 openapi_spec: false
@@ -14,8 +14,8 @@ sandbox_available: false
 contract_required: false
 pricing: free
 rate_limit: none_documented
-official_docs: https://www.bnr.ro/Cursurile-pietei-valutare-in-format-XML-3424-Mobile.aspx
-api_base_url: https://www.bnr.ro/nbrfxrates10days.xml
+official_docs: https://www.bnr.ro/23988-cursurile-pietei-valutare-in-format-xml
+api_base_url: https://curs.bnr.ro/nbrfxrates10days.xml
 last_known_version: "current"
 mandatory_for_business: false
 ---
@@ -30,7 +30,7 @@ Same format as `nbrfxrates.xml` but contains the last 10 publication days. Usefu
 
 | Method | URL | Purpose |
 |--------|-----|---------|
-| GET | `https://www.bnr.ro/nbrfxrates10days.xml` | Last 10 working-day rates |
+| GET | `https://curs.bnr.ro/nbrfxrates10days.xml` | Last 10 working-day rates |
 
 ## Authentication
 
@@ -39,25 +39,24 @@ None.
 ## Request example
 
 ```bash
-curl 'https://www.bnr.ro/nbrfxrates10days.xml'
+curl 'https://curs.bnr.ro/nbrfxrates10days.xml'
 ```
 
 ## Response example
 
 ```xml
-<DataSet xmlns="http://www.bnr.ro/xsd">
-  <Header>
-    <PublishingDate>2026-05-26</PublishingDate>
-  </Header>
+<DataSet xmlns="https://www.bnr.ro/xsd">
+  <Header><PublishingDate>2026-12-22</PublishingDate></Header>
   <Body>
-    <Cube date="2026-05-26"><Rate currency="EUR">4.9774</Rate>...</Cube>
-    <Cube date="2026-05-23"><Rate currency="EUR">4.9768</Rate>...</Cube>
-    <!-- ... 10 days ... -->
+    <Cube date="2026-12-22"><Rate currency="EUR">5.3492</Rate>...</Cube>
+    <Cube date="2026-12-21">...</Cube>
+    <Cube date="2026-12-18">...</Cube>
+    <!-- 10 publication days, newest first -->
   </Body>
 </DataSet>
 ```
 
-Verified 2026-05-27: range covered 2026-05-13 → 2026-05-26.
+Tested 2026-12-22: 10 `<Cube>` elements, 2026-12-22 back to 2026-12-09.
 
 ## Existing SDKs / wrappers
 
@@ -78,10 +77,12 @@ Most wrappers parse both endpoints transparently.
 
 ## Known issues / gotchas
 
+- **The host changed (seen 2026-12-22):** the feed lives on `curs.bnr.ro`. The old `https://www.bnr.ro/nbrfxrates10days.xml` answers 302 to the BNR home page, so a client that follows redirects gets **HTTP 200 with HTML**, not an error. Check the content type or the root element (`<DataSet`) before parsing.
+- HTTPS only: `http://curs.bnr.ro` did not answer when tested.
 - "10 days" means 10 BNR publication days (working days) — span can be ~14 calendar days
 - Same multiplier=100 caveats as `bnr-fx-today` for JPY/HUF/KRW
 - Don't use this to fetch a SPECIFIC historical date older than 10 days — use the yearly history file
-- `<Cube>` order is newest-first in most implementations — confirm before iterating
+- `<Cube>` order is newest first here, but **oldest first** in the yearly files
 
 ## Tutorial seeds (for content pipeline)
 
@@ -97,5 +98,5 @@ Most wrappers parse both endpoints transparently.
 
 ## References
 
-- Landing page: https://www.bnr.ro/Cursurile-pietei-valutare-in-format-XML-3424-Mobile.aspx
-- Last manual verification: 2026-05-27 (range 2026-05-13 → 2026-05-26)
+- Landing page: https://www.bnr.ro/23988-cursurile-pietei-valutare-in-format-xml
+- Last manual verification: 2026-12-22 (range 2026-12-09 to 2026-12-22)

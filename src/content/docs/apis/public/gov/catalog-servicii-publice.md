@@ -4,9 +4,9 @@ title: Catalogul Național al Serviciilor Publice
 category: gov
 institution: Autoritatea pentru Digitalizarea României (ADR)
 country: RO
-status: active
+status: broken
 verified_at: 2026-05-27
-links_checked_at: 2026-09-24
+links_checked_at: 2026-12-22
 auth: none
 protocol: REST/JSON
 openapi_spec: false
@@ -15,7 +15,7 @@ contract_required: false
 pricing: free
 rate_limit: unknown
 official_docs: https://serviciipublice.gov.ro/
-api_base_url: https://serviciipublice.gov.ro/
+api_base_url: unknown
 last_known_version: "n/a"
 mandatory_for_business: false
 ---
@@ -30,8 +30,7 @@ The National Catalog of Public Services is ADR's structured directory of 2900+ p
 
 | Method | URL | Purpose |
 |--------|-----|---------|
-| GET | `https://serviciipublice.gov.ro/` | Search UI |
-| GET | `https://serviciipublice.gov.ro/api/` | Internal API used by SPA (undocumented) |
+| GET | `https://serviciipublice.gov.ro/` | Search interface (Next.js) |
 
 ## Authentication
 
@@ -39,15 +38,11 @@ None.
 
 ## Request example
 
-```bash
-curl 'https://serviciipublice.gov.ro/' \
-  -H 'User-Agent: Mozilla/5.0' \
-  -H 'Accept: application/json'
-```
+None verified. `https://serviciipublice.gov.ro/api/`, documented here before, answers 404; the data is rendered into the pages.
 
 ## Response example
 
-JSON or HTML depending on endpoint.
+HTML.
 
 ## Existing SDKs / wrappers
 
@@ -65,6 +60,7 @@ JSON or HTML depending on endpoint.
 
 ## Known issues / gotchas
 
+- **No public API found (2026-12-22).** The catalogue itself is online and useful, but only as web pages.
 - TLS cert errors reported in some clients (verification 2026-05-27 noted issue).
 - API surface undocumented; SPA endpoints may change.
 - Multilingual fields (RO primary) — handle UTF-8 carefully.

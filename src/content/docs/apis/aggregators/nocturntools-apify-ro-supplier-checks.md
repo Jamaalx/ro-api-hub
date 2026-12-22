@@ -6,6 +6,7 @@ institution: Nocturn Tools (commercial, Apify Store actors)
 country: RO
 status: active
 verified_at: 2026-12-04
+links_checked_at: 2026-12-22
 auth: api_key
 protocol: REST/JSON
 openapi_spec: true
@@ -27,12 +28,12 @@ Four Apify actors that wrap public Romanian sources behind one API (the Apify pl
 
 | Actor | Upstream source | What it returns | Price (pay per event) |
 |-------|-----------------|-----------------|-----------------------|
-| [`nocturntools/ro-supplier-monitor`](https://apify.com/nocturntools/ro-supplier-monitor) | ANAF PlatitorTvaRest v9 | Registration, inactive taxpayer, VAT, cash-accounting VAT, split VAT; check at a past date; monitor mode with change events | $0.002 / company found |
-| [`nocturntools/ro-supplier-financial-health`](https://apify.com/nocturntools/ro-supplier-financial-health) | ANAF bilant + ANAF v9 | Multi-year balance-sheet figures, ratios, factual flags (negative equity, losses, revenue drop, missing statement) | $0.005 / company with statements |
-| [`nocturntools/ro-supplier-litigation`](https://apify.com/nocturntools/ro-supplier-litigation) | portal.just.ro SOAP + ANAF v9 | Court cases by company name: role, matter, stage, hearing dates, insolvency flags; monitor mode with new/changed cases | $0.01 / company checked |
-| [`nocturntools/ro-efactura-supplier-check`](https://apify.com/nocturntools/ro-efactura-supplier-check) | ANAF v9 (date-aware) | Parses SPV e-Factura ZIP/XML (UBL/CIUS-RO) or text PDFs and checks each supplier on the invoice date; one risk row per invoice + audit CSV | $0.002 / invoice |
+| [`nocturntools/ro-supplier-monitor`](https://apify.com/nocturntools/ro-supplier-monitor) | ANAF PlatitorTvaRest v9 | Registration, inactive taxpayer, VAT, cash-accounting VAT, split VAT; check at a past date; monitor mode with change events | $0.005 / company found |
+| [`nocturntools/ro-supplier-financial-health`](https://apify.com/nocturntools/ro-supplier-financial-health) | ANAF bilant + ANAF v9 | Multi-year balance-sheet figures, ratios, factual flags (negative equity, losses, revenue drop, missing statement) | $0.02 / company with statements |
+| [`nocturntools/ro-supplier-litigation`](https://apify.com/nocturntools/ro-supplier-litigation) | portal.just.ro SOAP + ANAF v9 | Court cases by company name: role, matter, stage, hearing dates, insolvency flags; monitor mode with new/changed cases | $0.05 / company checked |
+| [`nocturntools/ro-efactura-supplier-check`](https://apify.com/nocturntools/ro-efactura-supplier-check) | ANAF v9 (date-aware) | Parses SPV e-Factura ZIP/XML (UBL/CIUS-RO) or text PDFs and checks each supplier on the invoice date; one risk row per invoice + audit CSV | $0.005 / invoice |
 
-Plus a platform start fee of $0.00005 per run. Invalid CUIs, not-found companies and failed checks are not charged.
+Prices for the Apify free plan, read from the Apify API on 2026-12-22; paid Apify plans get up to 30% off. Plus a platform start fee of $0.00005 per run. Invalid CUIs, not-found companies and failed checks are not charged.
 
 ## Endpoints
 

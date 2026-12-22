@@ -6,7 +6,7 @@ institution: andalisolutions (open-source)
 country: RO
 status: active
 verified_at: 2026-05-27
-links_checked_at: 2026-09-24
+links_checked_at: 2026-12-22
 auth: oauth2
 protocol: REST/JSON | REST/XML
 openapi_spec: false
@@ -30,7 +30,7 @@ Modern PHP 8.2+ SDK covering ANAF surfaces: VAT v9, e-Factura (upload/status/lis
 
 | Method | URL | Purpose |
 |--------|-----|---------|
-| POST | `https://webservicesp.anaf.ro/PlatitorTvaRest/api/v9/ws/tva` | VAT lookup |
+| POST | `https://webservicesp.anaf.ro/api/PlatitorTvaRest/v9/tva` | VAT lookup |
 | POST | `https://api.anaf.ro/prod/FCTEL/rest/upload` | Upload UBL |
 | GET | `https://api.anaf.ro/prod/FCTEL/rest/{stareMesaj,listaMesaje,descarcare}` | Status / list / download |
 | OAuth | `https://logincert.anaf.ro/anaf-oauth2/v1/{authorize,token}` | Token flow |

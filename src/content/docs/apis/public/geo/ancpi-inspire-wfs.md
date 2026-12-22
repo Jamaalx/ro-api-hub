@@ -4,9 +4,9 @@ title: ANCPI INSPIRE WFS — Cadastral Parcels
 category: geo
 institution: Agenția Națională de Cadastru și Publicitate Imobiliară (ANCPI)
 country: RO
-status: active
-verified_at: 2026-05-27
-links_checked_at: 2026-09-24
+status: suspended
+verified_at: 2026-12-22
+links_checked_at: 2026-12-22
 auth: none
 protocol: OGC_WFS
 openapi_spec: false
@@ -14,7 +14,7 @@ sandbox_available: false
 contract_required: false
 pricing: free
 rate_limit: none_documented
-official_docs: https://inspire-geoportal.ec.europa.eu/srv/api/records/%7BB4C66413-3E17-4E33-A4DD-10F49950EB88%7D
+official_docs: https://data.europa.eu/en/news-events/news/inspire-datasets-move-european-data-portal
 api_base_url: unknown
 last_known_version: WFS 2.0
 mandatory_for_business: false
@@ -23,6 +23,10 @@ mandatory_for_business: false
 # ANCPI INSPIRE WFS — Cadastral Parcels
 
 ## Overview
+
+> **Not reachable as of 2026-12-22.** ANCPI's geoportal has had no DNS record since the security incident of 14 July 2026, and the EU INSPIRE Geoportal that held the metadata record was retired on 1 July 2026 (the hostname no longer resolves). INSPIRE datasets are now searched on [data.europa.eu](https://data.europa.eu/). The rest of this file describes the service as it was.
+>
+> The ANCPI metadata record described an **ATOM download service** with restricted public access, not a WFS. Treat the WFS requests below as generic OGC examples, never confirmed against a live ANCPI endpoint.
 
 INSPIRE-compliant Web Feature Service exposing the Romanian cadastral parcels dataset. Registered in the EU INSPIRE Geoportal under record `B4C66413-3E17-4E33-A4DD-10F49950EB88`. Conforms to OGC WFS 2.0 with the INSPIRE Cadastral Parcels (CP) application schema.
 
@@ -68,7 +72,7 @@ curl '{wfs_base}?service=WFS&request=GetCapabilities'
 
 ## Testing approach
 
-- [x] Direct HTTP test (curl / fetch) — GetCapabilities first
+- [ ] Direct HTTP test (curl / fetch) — GetCapabilities first, when the service returns
 - [ ] Playwright needed
 - [ ] Browser UA spoof needed
 - [ ] Sandbox available
@@ -94,6 +98,7 @@ curl '{wfs_base}?service=WFS&request=GetCapabilities'
 
 ## References
 
-- INSPIRE record: https://inspire-geoportal.ec.europa.eu/srv/api/records/%7BB4C66413-3E17-4E33-A4DD-10F49950EB88%7D
+- INSPIRE record (offline since the portal was retired): https://inspire-geoportal.ec.europa.eu/srv/api/records/%7BB4C66413-3E17-4E33-A4DD-10F49950EB88%7D
 - INSPIRE Cadastral Parcels theme: https://inspire.ec.europa.eu/theme/cp
-- Last manual verification: 2026-05-27
+- INSPIRE datasets move to the European Data Portal: https://data.europa.eu/en/news-events/news/inspire-datasets-move-european-data-portal
+- Last manual verification: 2026-12-22

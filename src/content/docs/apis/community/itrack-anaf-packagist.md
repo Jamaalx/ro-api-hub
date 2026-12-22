@@ -6,7 +6,7 @@ institution: iTrack (open-source)
 country: RO
 status: active
 verified_at: 2026-05-27
-links_checked_at: 2026-09-24
+links_checked_at: 2026-12-22
 auth: none
 protocol: REST/JSON
 openapi_spec: false
@@ -15,7 +15,7 @@ contract_required: false
 pricing: free
 rate_limit: "matches ANAF upstream (1 req/s, 100 CUI/req)"
 official_docs: https://packagist.org/packages/itrack/anaf
-api_base_url: https://webservicesp.anaf.ro/PlatitorTvaRest/api/v9/ws/tva (via SDK)
+api_base_url: https://webservicesp.anaf.ro/api/PlatitorTvaRest/v9/tva (via SDK)
 last_known_version: "v3.x (breaking vs v2)"
 mandatory_for_business: false
 ---
@@ -30,7 +30,7 @@ Lightweight PHP package for ANAF VAT/CUI lookup (v9). Widely used in the Romania
 
 | Method | URL | Purpose |
 |--------|-----|---------|
-| POST | `https://webservicesp.anaf.ro/PlatitorTvaRest/api/v9/ws/tva` | VAT lookup (batched) |
+| POST | `https://webservicesp.anaf.ro/api/PlatitorTvaRest/v9/tva` | VAT lookup (batched) |
 
 ## Authentication
 

@@ -5,8 +5,8 @@ category: finance
 institution: Banca Națională a României
 country: RO
 status: active
-verified_at: 2026-05-27
-links_checked_at: 2026-09-24
+verified_at: 2026-12-22
+links_checked_at: 2026-12-22
 auth: none
 protocol: REST/XML
 openapi_spec: false
@@ -14,8 +14,8 @@ sandbox_available: false
 contract_required: false
 pricing: free
 rate_limit: "none_documented — be polite, cache aggressively (rates change once/day ~13:00)"
-official_docs: https://www.bnr.ro/Cursurile-pietei-valutare-in-format-XML-3424-Mobile.aspx
-api_base_url: https://www.bnr.ro/nbrfxrates.xml
+official_docs: https://www.bnr.ro/23988-cursurile-pietei-valutare-in-format-xml
+api_base_url: https://curs.bnr.ro/nbrfxrates.xml
 last_known_version: "current"
 mandatory_for_business: false
 ---
@@ -30,7 +30,7 @@ Static XML file published daily by the Romanian National Bank with the official 
 
 | Method | URL | Purpose |
 |--------|-----|---------|
-| GET | `https://www.bnr.ro/nbrfxrates.xml` | Latest daily rates |
+| GET | `https://curs.bnr.ro/nbrfxrates.xml` | Latest daily rates |
 
 ## Authentication
 
@@ -39,28 +39,29 @@ None.
 ## Request example
 
 ```bash
-curl 'https://www.bnr.ro/nbrfxrates.xml'
+curl 'https://curs.bnr.ro/nbrfxrates.xml'
 ```
 
 ## Response example
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<DataSet xmlns="http://www.bnr.ro/xsd">
+<DataSet xmlns="https://www.bnr.ro/xsd">
   <Header>
     <Publisher>National Bank of Romania</Publisher>
-    <PublishingDate>2026-05-26</PublishingDate>
+    <PublishingDate>2026-12-22</PublishingDate>
     <MessageType>DR</MessageType>
   </Header>
   <Body>
     <Subject>Reference rates</Subject>
     <OrigCurrency>RON</OrigCurrency>
-    <Cube date="2026-05-26">
-      <Rate currency="AED">1.3531</Rate>
-      <Rate currency="AUD">3.2189</Rate>
-      <Rate currency="EUR">4.9774</Rate>
-      <Rate currency="USD">4.6258</Rate>
-      <!-- ... ~40 currencies ... -->
+    <Cube date="2026-12-22">
+      <Rate currency="AED">1.3610</Rate>
+      <Rate currency="AUD">3.2497</Rate>
+      <Rate currency="EUR">5.3492</Rate>
+      <Rate currency="USD">4.9988</Rate>
+      <Rate currency="HUF" multiplier="100">1.4624</Rate>
+      <!-- ... 37 entries in total, including XAU (gold, per gram) and XDR ... -->
     </Cube>
   </Body>
 </DataSet>
@@ -83,8 +84,11 @@ curl 'https://www.bnr.ro/nbrfxrates.xml'
 
 ## Known issues / gotchas
 
+- The XML namespace is now `https://www.bnr.ro/xsd` (it was `http://`). Namespace-aware parsers with the old URI find nothing.
+- **The host changed (seen 2026-12-22):** the feed lives on `curs.bnr.ro`. The old `https://www.bnr.ro/nbrfxrates.xml` answers 302 to the BNR home page, so a client that follows redirects gets **HTTP 200 with HTML**, not an error. Check the content type or the root element (`<DataSet`) before parsing.
+- HTTPS only: `http://curs.bnr.ro` did not answer when tested.
 - Rates published ~13:00 EET — services that boot earlier get yesterday's rates
-- Some less-traded currencies use `multiplier="100"` attribute (e.g. JPY, HUF, KRW) — multiply accordingly
+- `multiplier="100"` on HUF, IDR, ISK, JPY and KRW: the rate is for 100 units, so **divide** by the multiplier to get RON per unit
 - All rates are RON per 1 unit of foreign currency (except multiplier=100 cases)
 - File is ~3 KB; cached at CDN — extremely cheap
 - Date attribute is in EET, not UTC — be careful with timezone math
@@ -106,5 +110,5 @@ curl 'https://www.bnr.ro/nbrfxrates.xml'
 
 ## References
 
-- Landing page: https://www.bnr.ro/Cursurile-pietei-valutare-in-format-XML-3424-Mobile.aspx
-- Last manual verification: 2026-05-27 (rates dated 2026-05-26)
+- Landing page: https://www.bnr.ro/23988-cursurile-pietei-valutare-in-format-xml
+- Last manual verification: 2026-12-22 (rates dated 2026-12-22)

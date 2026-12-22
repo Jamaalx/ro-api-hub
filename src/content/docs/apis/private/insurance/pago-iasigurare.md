@@ -6,6 +6,7 @@ institution: Pago SA (subsidiar Vodafone Romania) — brand i-Asigurare
 country: RO
 status: stale
 verified_at: 2026-05-27
+links_checked_at: 2026-12-22
 auth: oauth2
 protocol: REST/JSON
 openapi_spec: false

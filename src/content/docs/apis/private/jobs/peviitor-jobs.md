@@ -5,17 +5,17 @@ category: jobs
 institution: Asociația peViitor (NGO)
 country: RO
 status: active
-verified_at: 2026-05-27
-links_checked_at: 2026-09-24
+verified_at: 2026-12-22
+links_checked_at: 2026-12-22
 auth: none
 protocol: REST/JSON
-openapi_spec: false
+openapi_spec: partial
 sandbox_available: true
 contract_required: false
 pricing: free
 rate_limit: none_documented
-official_docs: https://github.com/peviitor-ro/api
-api_base_url: https://api.peviitor.ro
+official_docs: https://api.peviitor.ro/v1/swagger.json
+api_base_url: https://api.peviitor.ro/v1/
 last_known_version: unknown
 mandatory_for_business: false
 ---
@@ -28,13 +28,17 @@ peViitor.ro is a Romanian NGO that aggregates jobs scraped from 1000+ company ca
 
 ## Endpoints
 
+Base: `https://api.peviitor.ro/v1/`
+
 | Method | URL | Purpose |
 |--------|-----|---------|
-| GET | `/jobs` | Search jobs (q, city, company, page) |
-| GET | `/jobs/{id}` | Job details |
-| GET | `/companies` | List aggregated companies |
-| GET | `/cities` | List cities with job counts |
-| GET | `/stats` | Aggregate stats |
+| GET | `/search/?q={text}&city={city}&page={n}` | Search jobs (`city` and `page` work but are missing from the OpenAPI file) |
+| GET | `/total/` | Number of jobs and companies |
+| GET | `/companies/` | Companies, name and id (CUI) |
+| GET | `/logo/` | Companies and logo URLs |
+| GET | `/swagger.json` | OpenAPI 3.0 description, incomplete |
+
+The specification also lists write and delete operations meant for the project's own scrapers. Do not call them.
 
 ## Authentication
 
@@ -43,13 +47,29 @@ None — public read.
 ## Request example
 
 ```bash
-curl 'https://api.peviitor.ro/jobs?q=developer&city=Cluj-Napoca&page=1'
+curl 'https://api.peviitor.ro/v1/search/?q=developer&city=Cluj-Napoca&page=1'
 ```
 
 ## Response example
 
+Tested 2026-12-22, shortened:
+
 ```json
-{ "total": 532, "hits": [ { "id": "...", "title": "Senior Dev", "company": "X", "city": "Cluj-Napoca" } ] }
+{
+  "response": {
+    "docs": [
+      {
+        "title": "Murex Ctrl M Developer – Specialist- Energy &amp; Commodities",
+        "company": "TREMEND SOFTWARE CONSULTING SRL",
+        "city": ["Cluj-Napoca"],
+        "url": "https://tremend.com/career/...",
+        "salary": null,
+        "cif": "18089451",
+        "date": "..."
+      }
+    ]
+  }
+}
 ```
 
 ## Existing SDKs / wrappers
@@ -69,10 +89,13 @@ curl 'https://api.peviitor.ro/jobs?q=developer&city=Cluj-Napoca&page=1'
 
 ## Known issues / gotchas
 
+- The paths without `/v1` listed here before (`/jobs`, `/cities`, `/stats`) answer 404 (2026-12-22).
+- Titles contain HTML entities (`&amp;`): decode them.
+- `/suggest/` answered 503 (search core unavailable) when tested.
+- `servers` in the OpenAPI file points to a test host and to localhost, not to production.
 - Volunteer-run; uptime not SLA-backed.
 - Scraper coverage varies — some sites broken at any time.
 - Schema evolves with the project; pin to a date if you build on top.
-- No write API — read-only aggregator.
 
 ## Tutorial seeds (for content pipeline)
 
@@ -93,4 +116,4 @@ curl 'https://api.peviitor.ro/jobs?q=developer&city=Cluj-Napoca&page=1'
 - Repo: https://github.com/peviitor-ro/api
 - Site: https://www.peviitor.ro
 - Cities UI: https://peviitor-ro.github.io/ui.orase
-- Last manual verification: 2026-05-27
+- Last manual verification: 2026-12-22

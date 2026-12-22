@@ -6,7 +6,7 @@ institution: CFR Călători / InfoFer
 country: RO
 status: active
 verified_at: 2026-05-27
-links_checked_at: 2026-09-24
+links_checked_at: 2026-12-22
 auth: none
 protocol: REST/JSON
 openapi_spec: false
@@ -32,7 +32,7 @@ InfoFer (CFR's IT subsidiary) operates the official train timetable and itinerar
 |--------|-----|---------|
 | GET | `https://mersultrenurilor.infofer.ro/ro-RO` | Search UI |
 | POST | `https://mersultrenurilor.infofer.ro/ro-RO/Itineraries` | Internal JSON search (undocumented) |
-| GET | `https://mersultrenurilor.infofer.ro/ro-RO/Trains/{trainNumber}` | Train detail / stops |
+| GET | `https://mersultrenurilor.infofer.ro/ro-RO/Tren/{trainNumber}` | Train page (HTML) |
 
 ## Authentication
 
@@ -74,6 +74,7 @@ curl -X POST 'https://mersultrenurilor.infofer.ro/ro-RO/Itineraries' \
 
 ## Known issues / gotchas
 
+- `/ro-RO/Trains/...`, listed here before, answers 404; the page is `/ro-RO/Tren/1741` (2026-12-22). The itinerary search below was **not** re-tested.
 - API is undocumented and internal — schema may break without notice.
 - Some endpoints require anti-forgery tokens fetched from the HTML page first.
 - Use a real browser User-Agent to avoid throttling.

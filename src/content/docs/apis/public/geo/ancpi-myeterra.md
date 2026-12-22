@@ -4,8 +4,8 @@ title: MyEterra (ANCPI cadastral portal)
 category: geo
 institution: Agenția Națională de Cadastru și Publicitate Imobiliară (ANCPI)
 country: RO
-status: suspended
-verified_at: 2026-05-27
+status: gated
+verified_at: 2026-12-22
 auth: qualified_cert
 protocol: REST/JSON
 openapi_spec: false
@@ -24,6 +24,8 @@ mandatory_for_business: false
 ## Overview
 
 Current ANCPI portal for authorized cadastral professionals (notaries, surveyors, public institutions). Replaces the legacy `eterra.ancpi.ro`. Provides search, requests for extras de carte funciară, and submission of cadastral documentation. Programmatic access is gated behind institutional contracts and qualified certificates.
+
+Since the 2026 restart it also serves citizens: extracts from the land register are requested online here instead of on ePay (according to ANCPI).
 
 ## Endpoints
 
@@ -58,7 +60,7 @@ None known publicly. Some legal-tech vendors (notary software) bundle MyEterra i
 
 ## Known issues / gotchas
 
-- **Offline after the ANCPI ransomware attack (2026-09-24):** after the 2026-07-14 attack, ANCPI restarted only e-Terra (2026-08-11/20). MyEterra is on the list of platforms to be restarted "in stages" — `myeterra.ancpi.ro` is NXDOMAIN (checked 2026-09-24). No alternative; watch ancpi.ro for the restart announcement.
+- **Back online.** The portal was offline after the ransomware attack of 2026-07-14; ANCPI has announced the restart. Existing users must change the password and use two-step sign-in, and ePay accounts were imported ([notice](https://www.ancpi.ro/media/platforma-myeterra-repusa-in-functiune/)). Automated clients get HTTP 403 (2026-12-22).
 - Closed user group — no public OpenAPI
 - Qualified cert must be installed in the browser/OS keystore for any access
 - Endpoint surface and request shapes are subject to change without public notice
@@ -78,6 +80,6 @@ None known publicly. Some legal-tech vendors (notary software) bundle MyEterra i
 
 - Portal: https://myeterra.ancpi.ro/
 - ANCPI: https://www.ancpi.ro/
-- ANCPI notice (restart plan, 2026-08-20): https://www.ancpi.ro/
+- ANCPI notice (restart): https://www.ancpi.ro/media/platforma-myeterra-repusa-in-functiune/
 - Government communiqué: https://gov.ro/ro/media/comunicate/functionalitatea-link-de-plata-in-aplicatia-e-terra-reactivata&page=1
-- Last manual verification: 2026-05-27
+- Last manual verification: 2026-12-22 (portal answers, not signed in)

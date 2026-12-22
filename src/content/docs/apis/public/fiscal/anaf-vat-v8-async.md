@@ -4,7 +4,7 @@ title: ANAF VAT Async Web Service v8 (RETIRED)
 category: fiscal
 institution: ANAF
 country: RO
-status: stale
+status: broken
 verified_at: 2026-05-27
 auth: none
 protocol: REST/JSON
@@ -71,6 +71,7 @@ Same SDKs as v9 — most have already removed v8 support or hidden it behind a d
 
 ## Known issues / gotchas
 
+- **Gone (2026-12-22):** the endpoint closes the connection without an answer. Use [`anaf-vat-v9`](/anaf-vat-v9/).
 - **Timeout is expected (2026-09-24):** `webservicesp.anaf.ro` resolves and the v9 service on the same host answers, but the v8 async path no longer answers at all — consistent with the 2025-05-01 retirement. Nothing to fix; use v9.
 - **RETIRED 2025-05-01** — schedule migration immediately
 - v8 misses several fields added in v9 (`inregistrare_RTVAI`, full `adresa_*` blocks)
